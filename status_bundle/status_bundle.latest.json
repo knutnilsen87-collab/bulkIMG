@@ -1,47 +1,49 @@
 {
   "bundle_id": "SB-bulkimg-0001",
-  "bundle_version": 3,
+  "bundle_version": 4,
   "project": "bulkIMG / AURORA Asset Studio",
   "domain": "ai_game_asset_production",
-  "run_id": "RUN-20260523-api-smoke",
+  "run_id": "RUN-20260523-github-push",
   "created_at": "2026-05-23T12:30:00Z",
-  "updated_at": "2026-05-23T12:52:00Z",
+  "updated_at": "2026-05-23T13:05:00Z",
   "current_state": {
     "lifecycle_state": "succeeded",
-    "domain_overlay_state": "api_smoke_and_start_launcher_added",
+    "domain_overlay_state": "github_push_completed",
     "status": "active",
     "blocked": false,
     "terminal_state": true,
     "promotion_allowed": true
   },
   "summary": {
-    "short_summary": "API smoke checks and a double-click Windows launcher were added.",
-    "technical_summary": "Added repo/scripts/api-smoke.mjs, repo/.env.example, npm script smoke:apis, README notes and START_bulkIMG.cmd. OpenAI/ChatGPT was verified against models and generation endpoints. Gemini and Grok/xAI are reported as not configured because no corresponding environment keys are present.",
-    "user_visible_summary": "ChatGPT/OpenAI is connected and smoke-tested. Gemini and Grok need API keys before they can be confirmed. The app can now be started by double-clicking START_bulkIMG.cmd."
+    "short_summary": "bulkIMG has been initialized as a git repository and pushed to GitHub.",
+    "technical_summary": "Initialized git at the workspace root, added origin https://github.com/knutnilsen87-collab/bulkIMG.git, ignored dependencies/build outputs/secrets, committed the project as b440747, and pushed main to origin.",
+    "user_visible_summary": "Prosjektet er pushet til GitHub på main-branchen."
   },
   "scope_lock": {
-    "current_task": "Check provider API readiness, add smoke tests and create a double-click launcher.",
+    "current_task": "Push bulkIMG project to GitHub.",
     "in_scope": [
-      "Check configured environment variables without exposing secrets",
-      "Smoke-test ChatGPT/OpenAI, Gemini and Grok/xAI when keys exist",
-      "Add reusable smoke-test command",
-      "Add Windows double-click start file",
-      "Run lint, tests and build"
+      "Initialize local git repository",
+      "Add GitHub remote",
+      "Ignore generated dependencies/build artifacts/secrets",
+      "Commit project files",
+      "Push main branch"
     ],
     "out_of_scope": [
-      "Printing raw API keys",
-      "Creating paid live image generations",
-      "Configuring missing third-party credentials without user-provided keys"
+      "Opening a pull request",
+      "Publishing secrets",
+      "Changing product behavior"
     ],
     "must_not_change": [
       "No raw API key logging",
-      "Renderer has no raw credential access",
+      "No node_modules or build output in git",
       "Exact CSV prompt passthrough by default"
     ],
     "allowed_files_or_areas": [
+      ".gitignore",
       "repo/",
+      "status_bundle/",
       "START_bulkIMG.cmd",
-      "status_bundle/"
+      "specification package"
     ],
     "sensitive_files_or_areas": [
       ".env",
@@ -51,144 +53,116 @@
   },
   "locked_decisions": [
     {
-      "decision": "API smoke output must show readiness without printing secrets.",
-      "reason": "Credentials are sensitive and must not enter logs or UI state.",
-      "source": "project security requirements",
-      "can_reopen_if": "Never for raw secret disclosure."
+      "decision": "Push the full workspace root, not only repo/.",
+      "reason": "The launcher and status bundle live at the workspace root, while implementation lives under repo/ and specs live in the documentation package.",
+      "source": "workspace structure",
+      "can_reopen_if": "User wants a different repository layout."
     }
   ],
   "facts": [
-    "OPENAI_API_KEY and OPENAI_MODEL are present in the environment.",
-    "GEMINI_API_KEY, GOOGLE_API_KEY, GOOGLE_GENERATIVE_AI_API_KEY, XAI_API_KEY and GROK_API_KEY are not present in the environment.",
-    "OpenAI smoke test returned HTTP 200 from the models endpoint with 118 models.",
-    "OpenAI generation smoke returned HTTP 200 with text: bulkIMG API smoke OK.",
-    "START_bulkIMG.cmd exists in the project root and starts the Vite dev app through corepack pnpm dev."
+    "Local git repository was initialized on branch main.",
+    "Remote origin is https://github.com/knutnilsen87-collab/bulkIMG.git.",
+    "Initial commit b440747 was pushed to origin/main.",
+    "GitHub CLI gh is not installed, so no PR was opened.",
+    "The remote appeared empty before push."
   ],
   "assumptions": [
-    "Gemini and Grok/xAI should be tested with environment variables once the user provides keys.",
-    "A Windows .cmd launcher satisfies the requested double-click start button."
+    "Direct push to main is what the user wanted by asking to push it to git."
   ],
   "ambiguity_flags": [],
   "plan": {
     "bounded_plan": [
-      "Inspect environment for provider keys without printing values.",
-      "Add provider API smoke test script.",
-      "Add .env.example documenting expected variable names.",
-      "Add START_bulkIMG.cmd double-click launcher.",
-      "Run API smoke, lint, tests and build.",
-      "Update status bundle."
+      "Inspect git state and remote.",
+      "Create .gitignore.",
+      "Initialize repo and set origin.",
+      "Stage intended project files.",
+      "Commit initial implementation.",
+      "Push main to GitHub.",
+      "Record push evidence."
     ],
-    "rollback_path": "Remove repo/scripts/api-smoke.mjs, repo/.env.example, START_bulkIMG.cmd and package script if not wanted.",
-    "stop_conditions": [
-      "Raw secrets would be printed",
-      "API smoke would require missing credentials"
-    ],
+    "rollback_path": "If layout is undesired, create a follow-up commit moving repo contents or use GitHub history tools outside this task.",
+    "stop_conditions": [],
     "verification_plan": [
-      "corepack pnpm smoke:apis",
-      "corepack pnpm lint",
-      "corepack pnpm test",
-      "corepack pnpm build"
+      "git status",
+      "git push -u origin main"
     ]
   },
   "execution_contract": {
     "next_action_type": "review",
-    "next_action_target": "Gemini and Grok/xAI credentials",
-    "next_action_instruction": "Add GEMINI_API_KEY and XAI_API_KEY or GROK_API_KEY, then rerun corepack pnpm smoke:apis.",
-    "success_condition_for_next_action": "All three providers report status ready.",
-    "verification_for_next_action": "API smoke output shows ready for openai, gemini and xai."
+    "next_action_target": "GitHub repository",
+    "next_action_instruction": "Open the GitHub repository and confirm the pushed files/layout.",
+    "success_condition_for_next_action": "GitHub shows main branch with the bulkIMG files.",
+    "verification_for_next_action": "git status reports local branch tracking origin/main."
   },
   "progress_tracking": {
-    "phase": "api_smoke_and_launcher",
+    "phase": "github_push",
     "percent": 100,
     "blocker": null,
     "completed": [
-      "OpenAI/ChatGPT API readiness confirmed",
-      "Gemini missing key detected",
-      "Grok/xAI missing key detected",
-      "Reusable API smoke test added",
-      "Double-click launcher added",
-      "Lint, tests and build passed"
+      "Git initialized",
+      "Remote added",
+      ".gitignore added",
+      "Initial commit created",
+      "main pushed to GitHub"
     ],
     "remaining": [
-      "Provide Gemini API key",
-      "Provide Grok/xAI API key",
-      "Rerun API smoke for all three providers"
+      "Optional: install GitHub CLI if PR workflows are wanted later"
     ]
   },
   "evidence_layer": {
     "artifact_refs": [
-      "repo/scripts/api-smoke.mjs",
-      "repo/.env.example",
-      "START_bulkIMG.cmd",
-      "repo/README.md"
+      "https://github.com/knutnilsen87-collab/bulkIMG.git"
     ],
     "files_inspected": [
-      "status_bundle/status_bundle.latest.json",
       "repo/package.json",
-      "repo/packages/providers/src/index.ts"
+      "repo/packages/providers/src/index.ts",
+      "status_bundle/status_bundle.latest.json"
     ],
     "files_changed": [
-      "repo/package.json",
-      "repo/scripts/api-smoke.mjs",
-      "repo/.env.example",
-      "START_bulkIMG.cmd",
-      "repo/README.md",
+      ".gitignore",
       "status_bundle/status_bundle.latest.json",
-      "status_bundle/status_bundle.v003.json"
+      "status_bundle/status_bundle.v004.json"
     ],
     "commands_run": [
-      "Get-ChildItem Env: filtered for OPENAI/GEMINI/GOOGLE/XAI/GROK",
-      "corepack pnpm smoke:apis",
-      "corepack pnpm lint",
-      "corepack pnpm test",
-      "corepack pnpm build"
+      "git init -b main",
+      "git remote add origin https://github.com/knutnilsen87-collab/bulkIMG.git",
+      "git add -A",
+      "git commit -m \"Initial bulkIMG implementation\"",
+      "git push -u origin main"
     ],
     "test_results": [
-      "API smoke passed with OpenAI ready, Gemini not_configured, Grok/xAI not_configured",
-      "lint passed",
-      "12 Vitest tests passed",
-      "build passed"
+      "Prior verification remained valid: lint, tests, build and API smoke had passed before push."
     ],
     "known_gaps": [
-      "Gemini and Grok/xAI cannot be confirmed ready until their API keys are configured."
+      "GitHub CLI gh is unavailable, so no PR was created."
     ]
   },
   "verification_state": {
-    "status": "passed_with_provider_gaps",
+    "status": "passed",
     "must_check": [
-      "OpenAI API smoke",
-      "Gemini API smoke if key exists",
-      "Grok/xAI API smoke if key exists",
-      "lint",
-      "tests",
-      "build"
+      "git push"
     ],
     "maybe_check": [],
     "defer_if_reversible": [],
     "passed_checks": [
-      "OpenAI models endpoint",
-      "OpenAI generation endpoint",
-      "corepack pnpm smoke:apis",
-      "corepack pnpm lint",
-      "corepack pnpm test",
-      "corepack pnpm build"
+      "git push -u origin main"
     ],
     "failed_checks": [],
-    "false_green_risk": "low_for_openai_medium_for_missing_gemini_grok",
-    "residual_risk": "medium_until_gemini_and_grok_keys_are_configured"
+    "false_green_risk": "low",
+    "residual_risk": "low"
   },
   "repo_health": {
     "status": "improved",
-    "structure_fit": "Smoke script lives under repo/scripts and launcher lives at workspace root.",
-    "ownership_fit": "No provider-specific API keys were introduced into renderer or source files.",
+    "structure_fit": "Workspace root now tracks specs, implementation, launcher and status bundle.",
+    "ownership_fit": "Generated dependency and build artifacts are ignored.",
     "duplication_risk": "low",
     "boundary_violation_risk": "low",
     "temporary_mess_introduced": false,
-    "cleanup_performed": [],
-    "follow_up_required": [
-      "Configure Gemini and Grok/xAI API keys to complete their live smoke tests."
+    "cleanup_performed": [
+      "Ignored and removed staged generated Vite config outputs."
     ],
-    "repo_health_verdict": "clean_success_with_missing_external_credentials"
+    "follow_up_required": [],
+    "repo_health_verdict": "clean_success"
   },
   "authority_trace": {
     "policy": "checked",
@@ -197,13 +171,13 @@
     "approval": "not_required",
     "orchestrator_decision": "complete"
   },
-  "recommended_next_action": "Add GEMINI_API_KEY and XAI_API_KEY or GROK_API_KEY to the environment, then run corepack pnpm smoke:apis again.",
-  "fallback_action": "If the dev server stops, double-click START_bulkIMG.cmd or run corepack pnpm dev from repo/.",
+  "recommended_next_action": "Review the repository on GitHub.",
+  "fallback_action": "If the layout should change, make a follow-up commit with the desired structure.",
   "stop_path_signal": "",
   "restart_layer": {
-    "how_to_resume": "Open status_bundle/status_bundle.latest.json and repo/README.md, then double-click START_bulkIMG.cmd or run corepack pnpm smoke:apis.",
-    "first_file_to_open": "repo/README.md",
-    "first_command_to_run": "corepack pnpm smoke:apis"
+    "how_to_resume": "Run git status -sb in the workspace root and continue on main.",
+    "first_file_to_open": "status_bundle/status_bundle.latest.json",
+    "first_command_to_run": "git status -sb"
   },
   "closure_readiness": {
     "can_claim_success": true,
