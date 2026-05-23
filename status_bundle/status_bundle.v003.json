@@ -1,0 +1,14 @@
+{
+  "bundle_id": "SB-bulkimg-0001",
+  "bundle_version": 3,
+  "project": "bulkIMG / AURORA Asset Studio",
+  "status": "succeeded",
+  "summary": "Added API smoke tests and Windows double-click launcher. OpenAI/ChatGPT is ready; Gemini and Grok/xAI are not configured because their API key environment variables are missing.",
+  "verification": [
+    "corepack pnpm smoke:apis passed: OpenAI ready, Gemini not_configured, Grok/xAI not_configured",
+    "corepack pnpm lint passed",
+    "corepack pnpm test passed",
+    "corepack pnpm build passed"
+  ],
+  "updated_at": "2026-05-23T12:52:00Z"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "bulkimg",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter @bulkimg/desktop dev",
+    "lint": "eslint .",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:contract": "vitest run tests/contract",
+    "docs:lint": "node scripts/docs-lint.js"
+  }
+}

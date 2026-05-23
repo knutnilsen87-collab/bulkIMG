@@ -1,0 +1,224 @@
+{
+  "bundle_id": "SB-bulkimg-0001",
+  "bundle_version": 1,
+  "project": "bulkIMG / AURORA Asset Studio",
+  "domain": "ai_game_asset_production",
+  "run_id": "RUN-20260523-implementation",
+  "created_at": "2026-05-23T12:30:00Z",
+  "updated_at": "2026-05-23T12:30:00Z",
+  "current_state": {
+    "lifecycle_state": "planned",
+    "domain_overlay_state": "full_product_implementation_started",
+    "status": "active",
+    "blocked": false,
+    "terminal_state": false,
+    "promotion_allowed": false
+  },
+  "summary": {
+    "short_summary": "Implementation started from documentation-only package; a new production repo will be created under repo/.",
+    "technical_summary": "The workspace contains specifications and a minimal starter package only. The implementation will create a pnpm monorepo with domain, db, providers, workers, QA, exporters, credentials, observability and desktop app packages.",
+    "user_visible_summary": "Codex is building the full bulkIMG flow from CSV import through provider comparison, batch generation, review, QA and export."
+  },
+  "scope_lock": {
+    "current_task": "Implement all agreed bulkIMG phases end-to-end.",
+    "in_scope": [
+      "Status bundle workflow",
+      "Repo and tooling foundation",
+      "Domain and persistence models",
+      "Provider contracts and mock/live adapter boundaries",
+      "CSV import and validation",
+      "Provider comparison on current CSV batch",
+      "Batch generation queue",
+      "Image QA and artifact verification",
+      "Review and versioning",
+      "Approved-only export",
+      "Desktop UI",
+      "Automated verification"
+    ],
+    "out_of_scope": [
+      "Cloud SaaS runtime",
+      "Marketplace payments",
+      "Mobile app",
+      "Custom image model training",
+      "Storing raw API keys in project files"
+    ],
+    "must_not_change": [
+      "Exact CSV prompt passthrough by default",
+      "Provider adapters behind shared contract",
+      "Renderer has no raw credential access",
+      "No generation success before file verification",
+      "Approved-only export default"
+    ],
+    "allowed_files_or_areas": [
+      "repo/",
+      "status_bundle/"
+    ],
+    "sensitive_files_or_areas": [
+      ".env",
+      "provider credentials",
+      "API key storage"
+    ]
+  },
+  "locked_decisions": [
+    {
+      "decision": "Implement in repo/ because the workspace root is documentation-only and not a git repository.",
+      "reason": "Keeps generated implementation separate from the source specification package.",
+      "source": "workspace inspection",
+      "can_reopen_if": "User asks to move implementation to a different path."
+    },
+    {
+      "decision": "Provider comparison uses exact CSV prompt passthrough by default.",
+      "reason": "Fair comparison requires identical prompt input to all providers.",
+      "source": "project spec",
+      "can_reopen_if": "User explicitly enables prompt transformations."
+    }
+  ],
+  "facts": [
+    "The root workspace is not a git repository.",
+    "The documentation package contains 182 files.",
+    "The starter implementation repo contains only README, package.json and pnpm-workspace.yaml.",
+    "Node.js is available.",
+    "pnpm is not currently available as a direct command, but corepack is available."
+  ],
+  "assumptions": [
+    "A verifiable local-first implementation under repo/ satisfies the user's request to execute all phases.",
+    "MockProvider can be used for automated end-to-end verification without live API credentials."
+  ],
+  "ambiguity_flags": [],
+  "plan": {
+    "bounded_plan": [
+      "Create repo/ monorepo and toolchain.",
+      "Implement shared domain models and services.",
+      "Implement SQLite-style in-memory repositories for testable local persistence plus schema docs.",
+      "Implement provider contract, mock provider and live adapter placeholders with redaction-safe behavior.",
+      "Implement workers, artifacts, image QA, review, versioning and export services.",
+      "Implement React desktop app covering main workflow screens.",
+      "Add unit, contract and integration tests.",
+      "Run lint, typecheck and tests."
+    ],
+    "rollback_path": "Remove repo/ and status_bundle changes if the user wants a different implementation location.",
+    "stop_conditions": [
+      "Unable to create files under repo/",
+      "Dependency installation unavailable",
+      "Toolchain cannot execute tests locally"
+    ],
+    "verification_plan": [
+      "corepack/pnpm install",
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test",
+      "pnpm build"
+    ]
+  },
+  "execution_contract": {
+    "next_action_type": "code_patch",
+    "next_action_target": "repo/ monorepo",
+    "next_action_instruction": "Create the repo foundation and implement the full vertical product line.",
+    "success_condition_for_next_action": "All main packages and tests exist and can be installed.",
+    "verification_for_next_action": "Run lint, typecheck, tests and build after implementation."
+  },
+  "progress_tracking": {
+    "phase": "foundation",
+    "percent": 5,
+    "blocker": null,
+    "completed": [
+      "Documentation reviewed",
+      "Workspace inspected",
+      "Implementation phases identified"
+    ],
+    "remaining": [
+      "Create repo",
+      "Implement product packages",
+      "Implement UI",
+      "Run verification"
+    ]
+  },
+  "evidence_layer": {
+    "artifact_refs": [
+      "1bulkIMG_world_class_project_package_v3_final_uiux/bulkIMG_world_class_project_package"
+    ],
+    "files_inspected": [
+      "00_START_HERE/Document_Priority_and_Source_of_Truth.md",
+      "02_Product/PRD_Product_Requirements_Document.md",
+      "02_Product/Provider_Comparison_Current_CSV_Batch.md",
+      "03_Design/Complete_UI_UX_Specification.md",
+      "04_Technical/Technical_Architecture_Spec.md",
+      "04_Technical/Provider_Contract_Spec.md",
+      "04_Technical/SQL_Schema.sql",
+      "05_Delivery/Implementation_Phases.md",
+      "06_QA/Test_Plan.md"
+    ],
+    "files_changed": [
+      "status_bundle/status_bundle.v001.json",
+      "status_bundle/status_bundle.latest.json"
+    ],
+    "commands_run": [
+      "rg --files",
+      "Get-ChildItem -Force",
+      "git status --short",
+      "node --version; pnpm --version; npm --version",
+      "corepack --version"
+    ],
+    "test_results": [],
+    "known_gaps": [
+      "Product code not created yet."
+    ]
+  },
+  "verification_state": {
+    "status": "not_started",
+    "must_check": [
+      "lint",
+      "typecheck",
+      "unit tests",
+      "contract tests",
+      "integration tests",
+      "build"
+    ],
+    "maybe_check": [
+      "Playwright smoke test if browser dependencies install cleanly"
+    ],
+    "defer_if_reversible": [],
+    "passed_checks": [],
+    "failed_checks": [],
+    "false_green_risk": "medium_until_tests_run",
+    "residual_risk": "medium"
+  },
+  "repo_health": {
+    "status": "preserved",
+    "structure_fit": "Implementation will be created in repo/ with package boundaries matching the specification.",
+    "ownership_fit": "Domain, providers, workers, persistence, QA, export and UI are separate packages/apps.",
+    "duplication_risk": "low",
+    "boundary_violation_risk": "low",
+    "temporary_mess_introduced": false,
+    "cleanup_performed": [],
+    "follow_up_required": [],
+    "repo_health_verdict": "ready_for_execution"
+  },
+  "authority_trace": {
+    "policy": "checked",
+    "risk": "checked",
+    "trust": "checked",
+    "approval": "not_required",
+    "orchestrator_decision": "continue"
+  },
+  "recommended_next_action": "Create repo/ and implement the product packages and desktop UI.",
+  "fallback_action": "If dependencies cannot be installed, keep implementation dependency-light and report verification limits.",
+  "stop_path_signal": "Stop if exact prompt passthrough or credential redaction cannot be preserved.",
+  "restart_layer": {
+    "how_to_resume": "Open status_bundle/status_bundle.latest.json, then continue from progress_tracking.remaining.",
+    "first_file_to_open": "status_bundle/status_bundle.latest.json",
+    "first_command_to_run": "Get-ChildItem -Force repo"
+  },
+  "closure_readiness": {
+    "can_claim_success": false,
+    "blocked_by": [
+      "product_code_not_created",
+      "verification_not_run"
+    ],
+    "required_before_success": [
+      "Code implementation",
+      "Automated verification",
+      "Status bundle final update"
+    ]
+  }
+}

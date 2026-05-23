@@ -1,0 +1,8 @@
+{
+  "bundle_id": "SB-bulkimg-0001",
+  "bundle_version": 2,
+  "project": "bulkIMG / AURORA Asset Studio",
+  "status": "succeeded",
+  "summary": "See status_bundle.latest.json for the full updated operational state. Implementation completed in repo/ with passing lint, typecheck, tests, build and browser smoke verification.",
+  "updated_at": "2026-05-23T12:45:00Z"
+}

@@ -1,0 +1,14 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/domain" },
+    { "path": "./packages/credentials" },
+    { "path": "./packages/observability" },
+    { "path": "./packages/db" },
+    { "path": "./packages/providers" },
+    { "path": "./packages/image-qa" },
+    { "path": "./packages/exporters" },
+    { "path": "./packages/workers" },
+    { "path": "./apps/desktop" }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "bundle_id": "SB-bulkimg-0001",
+  "bundle_version": 3,
+  "project": "bulkIMG / AURORA Asset Studio",
+  "domain": "ai_game_asset_production",
+  "run_id": "RUN-20260523-api-smoke",
+  "created_at": "2026-05-23T12:30:00Z",
+  "updated_at": "2026-05-23T12:52:00Z",
+  "current_state": {
+    "lifecycle_state": "succeeded",
+    "domain_overlay_state": "api_smoke_and_start_launcher_added",
+    "status": "active",
+    "blocked": false,
+    "terminal_state": true,
+    "promotion_allowed": true
+  },
+  "summary": {
+    "short_summary": "API smoke checks and a double-click Windows launcher were added.",
+    "technical_summary": "Added repo/scripts/api-smoke.mjs, repo/.env.example, npm script smoke:apis, README notes and START_bulkIMG.cmd. OpenAI/ChatGPT was verified against models and generation endpoints. Gemini and Grok/xAI are reported as not configured because no corresponding environment keys are present.",
+    "user_visible_summary": "ChatGPT/OpenAI is connected and smoke-tested. Gemini and Grok need API keys before they can be confirmed. The app can now be started by double-clicking START_bulkIMG.cmd."
+  },
+  "scope_lock": {
+    "current_task": "Check provider API readiness, add smoke tests and create a double-click launcher.",
+    "in_scope": [
+      "Check configured environment variables without exposing secrets",
+      "Smoke-test ChatGPT/OpenAI, Gemini and Grok/xAI when keys exist",
+      "Add reusable smoke-test command",
+      "Add Windows double-click start file",
+      "Run lint, tests and build"
+    ],
+    "out_of_scope": [
+      "Printing raw API keys",
+      "Creating paid live image generations",
+      "Configuring missing third-party credentials without user-provided keys"
+    ],
+    "must_not_change": [
+      "No raw API key logging",
+      "Renderer has no raw credential access",
+      "Exact CSV prompt passthrough by default"
+    ],
+    "allowed_files_or_areas": [
+      "repo/",
+      "START_bulkIMG.cmd",
+      "status_bundle/"
+    ],
+    "sensitive_files_or_areas": [
+      ".env",
+      "provider credentials",
+      "API key storage"
+    ]
+  },
+  "locked_decisions": [
+    {
+      "decision": "API smoke output must show readiness without printing secrets.",
+      "reason": "Credentials are sensitive and must not enter logs or UI state.",
+      "source": "project security requirements",
+      "can_reopen_if": "Never for raw secret disclosure."
+    }
+  ],
+  "facts": [
+    "OPENAI_API_KEY and OPENAI_MODEL are present in the environment.",
+    "GEMINI_API_KEY, GOOGLE_API_KEY, GOOGLE_GENERATIVE_AI_API_KEY, XAI_API_KEY and GROK_API_KEY are not present in the environment.",
+    "OpenAI smoke test returned HTTP 200 from the models endpoint with 118 models.",
+    "OpenAI generation smoke returned HTTP 200 with text: bulkIMG API smoke OK.",
+    "START_bulkIMG.cmd exists in the project root and starts the Vite dev app through corepack pnpm dev."
+  ],
+  "assumptions": [
+    "Gemini and Grok/xAI should be tested with environment variables once the user provides keys.",
+    "A Windows .cmd launcher satisfies the requested double-click start button."
+  ],
+  "ambiguity_flags": [],
+  "plan": {
+    "bounded_plan": [
+      "Inspect environment for provider keys without printing values.",
+      "Add provider API smoke test script.",
+      "Add .env.example documenting expected variable names.",
+      "Add START_bulkIMG.cmd double-click launcher.",
+      "Run API smoke, lint, tests and build.",
+      "Update status bundle."
+    ],
+    "rollback_path": "Remove repo/scripts/api-smoke.mjs, repo/.env.example, START_bulkIMG.cmd and package script if not wanted.",
+    "stop_conditions": [
+      "Raw secrets would be printed",
+      "API smoke would require missing credentials"
+    ],
+    "verification_plan": [
+      "corepack pnpm smoke:apis",
+      "corepack pnpm lint",
+      "corepack pnpm test",
+      "corepack pnpm build"
+    ]
+  },
+  "execution_contract": {
+    "next_action_type": "review",
+    "next_action_target": "Gemini and Grok/xAI credentials",
+    "next_action_instruction": "Add GEMINI_API_KEY and XAI_API_KEY or GROK_API_KEY, then rerun corepack pnpm smoke:apis.",
+    "success_condition_for_next_action": "All three providers report status ready.",
+    "verification_for_next_action": "API smoke output shows ready for openai, gemini and xai."
+  },
+  "progress_tracking": {
+    "phase": "api_smoke_and_launcher",
+    "percent": 100,
+    "blocker": null,
+    "completed": [
+      "OpenAI/ChatGPT API readiness confirmed",
+      "Gemini missing key detected",
+      "Grok/xAI missing key detected",
+      "Reusable API smoke test added",
+      "Double-click launcher added",
+      "Lint, tests and build passed"
+    ],
+    "remaining": [
+      "Provide Gemini API key",
+      "Provide Grok/xAI API key",
+      "Rerun API smoke for all three providers"
+    ]
+  },
+  "evidence_layer": {
+    "artifact_refs": [
+      "repo/scripts/api-smoke.mjs",
+      "repo/.env.example",
+      "START_bulkIMG.cmd",
+      "repo/README.md"
+    ],
+    "files_inspected": [
+      "status_bundle/status_bundle.latest.json",
+      "repo/package.json",
+      "repo/packages/providers/src/index.ts"
+    ],
+    "files_changed": [
+      "repo/package.json",
+      "repo/scripts/api-smoke.mjs",
+      "repo/.env.example",
+      "START_bulkIMG.cmd",
+      "repo/README.md",
+      "status_bundle/status_bundle.latest.json",
+      "status_bundle/status_bundle.v003.json"
+    ],
+    "commands_run": [
+      "Get-ChildItem Env: filtered for OPENAI/GEMINI/GOOGLE/XAI/GROK",
+      "corepack pnpm smoke:apis",
+      "corepack pnpm lint",
+      "corepack pnpm test",
+      "corepack pnpm build"
+    ],
+    "test_results": [
+      "API smoke passed with OpenAI ready, Gemini not_configured, Grok/xAI not_configured",
+      "lint passed",
+      "12 Vitest tests passed",
+      "build passed"
+    ],
+    "known_gaps": [
+      "Gemini and Grok/xAI cannot be confirmed ready until their API keys are configured."
+    ]
+  },
+  "verification_state": {
+    "status": "passed_with_provider_gaps",
+    "must_check": [
+      "OpenAI API smoke",
+      "Gemini API smoke if key exists",
+      "Grok/xAI API smoke if key exists",
+      "lint",
+      "tests",
+      "build"
+    ],
+    "maybe_check": [],
+    "defer_if_reversible": [],
+    "passed_checks": [
+      "OpenAI models endpoint",
+      "OpenAI generation endpoint",
+      "corepack pnpm smoke:apis",
+      "corepack pnpm lint",
+      "corepack pnpm test",
+      "corepack pnpm build"
+    ],
+    "failed_checks": [],
+    "false_green_risk": "low_for_openai_medium_for_missing_gemini_grok",
+    "residual_risk": "medium_until_gemini_and_grok_keys_are_configured"
+  },
+  "repo_health": {
+    "status": "improved",
+    "structure_fit": "Smoke script lives under repo/scripts and launcher lives at workspace root.",
+    "ownership_fit": "No provider-specific API keys were introduced into renderer or source files.",
+    "duplication_risk": "low",
+    "boundary_violation_risk": "low",
+    "temporary_mess_introduced": false,
+    "cleanup_performed": [],
+    "follow_up_required": [
+      "Configure Gemini and Grok/xAI API keys to complete their live smoke tests."
+    ],
+    "repo_health_verdict": "clean_success_with_missing_external_credentials"
+  },
+  "authority_trace": {
+    "policy": "checked",
+    "risk": "checked",
+    "trust": "checked",
+    "approval": "not_required",
+    "orchestrator_decision": "complete"
+  },
+  "recommended_next_action": "Add GEMINI_API_KEY and XAI_API_KEY or GROK_API_KEY to the environment, then run corepack pnpm smoke:apis again.",
+  "fallback_action": "If the dev server stops, double-click START_bulkIMG.cmd or run corepack pnpm dev from repo/.",
+  "stop_path_signal": "",
+  "restart_layer": {
+    "how_to_resume": "Open status_bundle/status_bundle.latest.json and repo/README.md, then double-click START_bulkIMG.cmd or run corepack pnpm smoke:apis.",
+    "first_file_to_open": "repo/README.md",
+    "first_command_to_run": "corepack pnpm smoke:apis"
+  },
+  "closure_readiness": {
+    "can_claim_success": true,
+    "blocked_by": [],
+    "required_before_success": []
+  }
+}

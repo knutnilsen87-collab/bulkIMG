@@ -1,0 +1,36 @@
+{
+  "project": "bulkIMG",
+  "generated_at": "2026-05-23T12:00:57.769496Z",
+  "file_count": 182,
+  "notes": "Full production specification package with Codex prompts per document.",
+  "updates": [
+    {
+      "updated_at": "2026-05-23",
+      "change": "Added production-grade Compare Providers on This Batch specification, UI, architecture, state machine, tests, SQL entities and Codex prompt.",
+      "new_files": [
+        "02_Product/Provider_Comparison_Current_CSV_Batch.md",
+        "03_Design/Compare_Providers_UI_Spec.md",
+        "04_Technical/Compare_Providers_Architecture.md",
+        "04_Technical/Compare_Providers_State_Machine.md",
+        "06_QA/Compare_Providers_Test_Plan.md",
+        "14_Codex_Prompts/FEATURE__Compare_Providers_On_Current_CSV_Batch.md"
+      ]
+    },
+    {
+      "updated_at": "2026-05-23",
+      "change": "Integrated final-product Complete UI/UX specification from user-provided markdown, removed versioned/interim language from the added UI scope, renamed remaining version-suffixed technical docs, and added Codex prompt for the final UI/UX implementation.",
+      "new_files": [
+        "03_Design/Complete_UI_UX_Specification.md",
+        "14_Codex_Prompts/03_Design__Complete_UI_UX_Specification_md.md"
+      ],
+      "renamed_files": [
+        "04_Technical/Canonical_Domain_Model.md",
+        "04_Technical/Provider_Contract_Spec.md",
+        "04_Technical/SQL_Schema.sql",
+        "14_Codex_Prompts/04_Technical__Canonical_Domain_Model_md.md",
+        "14_Codex_Prompts/04_Technical__Provider_Contract_Spec_md.md",
+        "14_Codex_Prompts/04_Technical__SQL_Schema_sql.md"
+      ]
+    }
+  ]
+}

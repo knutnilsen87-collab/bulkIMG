@@ -1,0 +1,88 @@
+openapi: 3.1.0
+info:
+  title: bulkIMG Local Automation API
+  version: 1.0.0
+  description: Local-only automation API for production bulkIMG workflows. Disabled by default.
+servers:
+  - url: http://127.0.0.1:{port}
+    variables:
+      port:
+        default: "47841"
+security:
+  - LocalToken: []
+components:
+  securitySchemes:
+    LocalToken:
+      type: http
+      scheme: bearer
+  schemas:
+    RunStatus:
+      type: string
+      enum: [created, validating, queued, running, paused, completed, completed_with_failures, failed, canceled]
+    Run:
+      type: object
+      required: [run_id, project_id, run_type, status]
+      properties:
+        run_id: { type: string }
+        project_id: { type: string }
+        run_type: { type: string, enum: [compare, production, qa, export, provider_probe] }
+        status: { $ref: "#/components/schemas/RunStatus" }
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200": { description: API is alive }
+  /imports:
+    post:
+      summary: Import and validate source file
+      responses:
+        "201": { description: Import created }
+  /runs/compare:
+    post:
+      summary: Start same-prompt multi-provider comparison run
+      responses:
+        "201": { description: Compare run created }
+  /runs/production:
+    post:
+      summary: Start production generation run
+      responses:
+        "201": { description: Production run created }
+  /runs/{run_id}:
+    get:
+      summary: Get run status
+      parameters:
+        - in: path
+          name: run_id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: Run status }
+  /runs/{run_id}/pause:
+    post:
+      summary: Pause run
+      parameters:
+        - in: path
+          name: run_id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: Run paused }
+  /runs/{run_id}/resume:
+    post:
+      summary: Resume run
+      parameters:
+        - in: path
+          name: run_id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: Run resumed }
+  /exports:
+    post:
+      summary: Export approved assets
+      responses:
+        "201": { description: Export created }
+
+# Codex Prompt:
+# Implement this local API behind explicit enablement and bearer token auth. Route all endpoints through the same domain services as Electron IPC. Add OpenAPI tests and redacted structured logs.
