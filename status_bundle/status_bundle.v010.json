@@ -1,0 +1,23 @@
+{
+  "bundle_id": "SB-bulkimg-0001",
+  "bundle_version": 10,
+  "project": "bulkIMG / AURORA Asset Studio",
+  "status": "planned",
+  "summary": "Fix Import drop-zone interaction. The simplified Import UI looked clickable/drop-capable, but it did not include a real file input or drag/drop handling.",
+  "bounded_plan": [
+    "Add a real hidden CSV file input behind the Import drop-zone.",
+    "Trigger the native file picker from click and keyboard activation.",
+    "Handle CSV drag/drop with dragover prevention and dropped file acceptance.",
+    "Keep post-upload UI minimal and preserve exact CSV prompt passthrough.",
+    "Add focused tests for CSV file recognition and Import markup.",
+    "Run verification and browser smoke for click/drop behavior."
+  ],
+  "verification_plan": [
+    "corepack pnpm lint",
+    "corepack pnpm typecheck",
+    "corepack pnpm test",
+    "corepack pnpm build",
+    "Browser smoke check for file input and drag/drop transition"
+  ],
+  "updated_at": "2026-05-23T15:00:00Z"
+}

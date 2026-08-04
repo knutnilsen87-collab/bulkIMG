@@ -1,0 +1,25 @@
+{
+  "bundle_id": "SB-bulkimg-0001",
+  "bundle_version": 7,
+  "project": "bulkIMG / AURORA Asset Studio",
+  "status": "planned",
+  "summary": "Full UI/UX simplification started. Previous direction is recorded as too cluttered/admin-like for the desired product feel.",
+  "bounded_plan": [
+    "Replace dashboard-like multi-panel shell with a calmer guided Studio flow.",
+    "Make Import upload-first and minimal after upload with collapsed CSV details.",
+    "Add generator selection, image-first provider comparison, winner confirmation, minimal generate, review and export screens.",
+    "Add Ctrl/Cmd+K command palette with core actions.",
+    "Remove obsolete import-screen module and old tests that encode the cluttered direction.",
+    "Add tests for minimal screens, exact prompt passthrough and progressive disclosure."
+  ],
+  "verification_plan": [
+    "corepack pnpm lint",
+    "corepack pnpm typecheck",
+    "corepack pnpm test",
+    "corepack pnpm test:contract",
+    "corepack pnpm test:integration",
+    "corepack pnpm build",
+    "Browser smoke check"
+  ],
+  "updated_at": "2026-05-23T14:00:00Z"
+}

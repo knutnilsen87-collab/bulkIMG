@@ -1,0 +1,60 @@
+{
+  "bundle_id": "SB-bulkimg-0001",
+  "bundle_version": 9,
+  "project": "bulkIMG / AURORA Asset Studio",
+  "status": "succeeded",
+  "summary": "Full UI/UX simplification completed and verified. The desktop app now presents a calm one-screen-one-job Studio flow instead of a dashboard/table-first experience.",
+  "what_was_simplified": [
+    "Import opens with one upload action.",
+    "Post-import view shows only readiness, counts, next action, prompt policy and collapsed CSV details.",
+    "Generator selection is a single decision screen.",
+    "Provider comparison is image-first and uses the same exact CSV prompt for every selected provider.",
+    "Generation hides queue, errors and logs until requested.",
+    "Review and export keep metadata and advanced rules behind details."
+  ],
+  "what_was_removed": [
+    "Dashboard-first shell.",
+    "Always-visible right inspector.",
+    "Workflow strips, capability chips and recommendation cards on Import.",
+    "Full CSV table as the default Import view.",
+    "Old import-screen module and tests encoding the cluttered direction."
+  ],
+  "files_changed": [
+    ".gitignore",
+    "repo/apps/desktop/src/main.tsx",
+    "repo/apps/desktop/src/studio-app.tsx",
+    "repo/apps/desktop/src/styles.css",
+    "repo/package.json",
+    "repo/pnpm-lock.yaml",
+    "repo/vitest.config.ts",
+    "repo/tests/unit/studio-app.test.tsx",
+    "status_bundle/status_bundle.latest.json",
+    "status_bundle/status_bundle.v005.json",
+    "status_bundle/status_bundle.v006.json",
+    "status_bundle/status_bundle.v007.json",
+    "status_bundle/status_bundle.v008.json",
+    "status_bundle/status_bundle.v009.json"
+  ],
+  "verification_results": [
+    "corepack pnpm lint passed",
+    "corepack pnpm typecheck passed",
+    "corepack pnpm test passed: 4 files, 24 tests",
+    "corepack pnpm test:contract passed: 3 tests",
+    "corepack pnpm test:integration passed: 2 tests",
+    "corepack pnpm build passed",
+    "Browser smoke passed: minimal import, collapsed CSV details, generator selection, image-first comparison, generate controls, review actions, export defaults and command palette all verified; console errors empty"
+  ],
+  "repo_health_verdict": "preserved_or_improved",
+  "repo_health_notes": [
+    "Screen ownership is consolidated in repo/apps/desktop/src/studio-app.tsx.",
+    "No provider generation logic or CSV parsing rules were changed.",
+    "No prompt mutation, style prefix, negative prompt or provider-specific rewriting was introduced.",
+    "Obsolete Import UI fragments were removed rather than hidden."
+  ],
+  "remaining_ambiguity": [
+    "The UI currently uses demo/local state for desktop navigation; live CSV and provider wiring can be connected later without changing the screen model."
+  ],
+  "recommended_next_action": "Connect the simplified screens to the live CSV import and provider comparison runtime when ready.",
+  "fallback_action": "If the new sparse direction is too minimal in one area, reintroduce detail only behind per-screen disclosures.",
+  "updated_at": "2026-05-23T14:35:00Z"
+}

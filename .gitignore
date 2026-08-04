@@ -4,6 +4,10 @@ node_modules/
 # Build output
 dist/
 build/
+build-electron/
+release/
+generated/
+exports/
 *.tsbuildinfo
 vite.config.js
 vite.config.js.map
@@ -17,6 +21,7 @@ vite.config.d.ts.map
 
 # Logs and temporary files
 *.log
+*.exe
 tmp/
 temp/
 .DS_Store

@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
     "build": "vite build",
+    "build:electron": "esbuild electron/main.ts --bundle --platform=node --target=node22 --format=cjs --outfile=build-electron/main.cjs --external:electron",
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {

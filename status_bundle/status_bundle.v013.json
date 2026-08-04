@@ -1,0 +1,25 @@
+{
+  "bundle_id": "SB-bulkimg-0001",
+  "bundle_version": 13,
+  "project": "bulkIMG / AURORA Asset Studio",
+  "status": "planned",
+  "summary": "Fix provider comparison feedback. Starting comparison must immediately show a running compare state with all selected provider jobs visible.",
+  "bounded_plan": [
+    "Add CompareRun and CompareJob UI model.",
+    "Create queued jobs for every selected provider immediately when comparison starts.",
+    "Render Compare provider cards from selected providers and jobs instead of completed-only results.",
+    "Add queued, generating, success, failed and cancelled visual states.",
+    "Add progress, ETA and Cancel in the Compare header.",
+    "Move the full prompt behind a Show prompt disclosure.",
+    "Add tests for immediate running state, ETA, cancellation and failed/retry visibility.",
+    "Run lint, typecheck, tests and build."
+  ],
+  "verification_plan": [
+    "corepack pnpm lint",
+    "corepack pnpm typecheck",
+    "corepack pnpm test",
+    "corepack pnpm build",
+    "Browser smoke check for immediate Testing generators state"
+  ],
+  "updated_at": "2026-05-23T15:35:00Z"
+}

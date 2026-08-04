@@ -1,0 +1,23 @@
+{
+  "bundle_id": "SB-bulkimg-0001",
+  "bundle_version": 17,
+  "project": "bulkIMG / AURORA Asset Studio",
+  "status": "planned",
+  "summary": "Second pass on provider comparison feedback. The previous implementation could complete too quickly or show false completed cards when entering Compare directly, so the user still could not perceive active work.",
+  "bounded_plan": [
+    "Prevent Compare from showing completed provider cards when no compare run has been started.",
+    "Add a ready-to-test state with a single Start test action when entering Compare directly.",
+    "Extend mock comparison timing so running status is human-visible, not just machine-detectable.",
+    "Keep progress/ETA visible during running and add a compact completed progress summary after completion.",
+    "Keep UI minimal and prompt behind disclosure.",
+    "Update tests and rerun verification."
+  ],
+  "verification_plan": [
+    "corepack pnpm lint",
+    "corepack pnpm typecheck",
+    "corepack pnpm test",
+    "corepack pnpm build",
+    "Browser smoke: verify compare is still running several seconds after start"
+  ],
+  "updated_at": "2026-05-23T16:20:00Z"
+}

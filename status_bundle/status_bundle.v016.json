@@ -1,0 +1,31 @@
+{
+  "bundle_id": "SB-bulkimg-0001",
+  "bundle_version": 16,
+  "project": "bulkIMG / AURORA Asset Studio",
+  "status": "succeeded",
+  "summary": "Provider comparison running feedback is complete and verified with final UI copy. Starting comparison immediately shows Testing generators, progress, ETA, Cancel and one job card per selected provider.",
+  "files_changed_for_this_fix": [
+    "repo/apps/desktop/src/studio-app.tsx",
+    "repo/apps/desktop/src/styles.css",
+    "repo/tests/unit/studio-app.test.tsx",
+    "status_bundle/status_bundle.latest.json",
+    "status_bundle/status_bundle.v013.json",
+    "status_bundle/status_bundle.v014.json",
+    "status_bundle/status_bundle.v015.json",
+    "status_bundle/status_bundle.v016.json"
+  ],
+  "verification_results": [
+    "corepack pnpm lint passed",
+    "corepack pnpm typecheck passed",
+    "corepack pnpm test passed: 5 files, 32 tests",
+    "corepack pnpm build passed",
+    "Browser smoke passed: after selecting all providers and clicking Compare selected generators, Compare showed Testing generators, completed/total progress, Estimating time… or About time left, Cancel, all selected provider cards and queued/generating statuses; no console errors"
+  ],
+  "repo_health_verdict": "preserved",
+  "remaining_ambiguity": [
+    "The local app simulates provider completion for UI feedback; real provider-runtime events can replace the simulation while keeping the same CompareRun shape."
+  ],
+  "recommended_next_action": "Wire real provider comparison events into CompareRun jobs.",
+  "fallback_action": "If runtime events are delayed, keep immediate queued job creation and reconcile later results into those jobs.",
+  "updated_at": "2026-05-23T16:05:00Z"
+}

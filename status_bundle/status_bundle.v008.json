@@ -1,0 +1,26 @@
+{
+  "bundle_id": "SB-bulkimg-0001",
+  "bundle_version": 8,
+  "project": "bulkIMG / AURORA Asset Studio",
+  "status": "implemented_pending_full_verification",
+  "summary": "Simplified Studio UI implemented as a one-screen-one-job flow. The old rich Import decision page and right-inspector/dashboard direction have been removed from the desktop UI.",
+  "completed": [
+    "Replaced the dashboard shell with a calm Studio flow.",
+    "Added upload-first Import state and minimal post-import confirmation.",
+    "Added generator selection, exact-prompt provider comparison, winner confirmation, generate, review and export screens.",
+    "Added Ctrl/Cmd+K command palette actions.",
+    "Replaced old import-screen tests with simplified Studio flow tests."
+  ],
+  "verification_progress": [
+    "corepack pnpm typecheck passed",
+    "corepack pnpm test passed: 4 files, 24 tests"
+  ],
+  "remaining_verification": [
+    "corepack pnpm lint",
+    "corepack pnpm test:contract",
+    "corepack pnpm test:integration",
+    "corepack pnpm build",
+    "Browser smoke check"
+  ],
+  "updated_at": "2026-05-23T14:20:00Z"
+}

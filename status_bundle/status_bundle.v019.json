@@ -1,0 +1,38 @@
+{
+  "bundle_id": "SB-bulkimg-0001",
+  "bundle_version": 19,
+  "project": "bulkIMG / AURORA Asset Studio",
+  "status": "succeeded",
+  "summary": "Provider comparison feedback second pass completed. Compare no longer shows false complete cards before a run, and running state remains visible long enough for users to see progress and ETA.",
+  "files_changed_for_this_fix": [
+    "repo/apps/desktop/src/studio-app.tsx",
+    "repo/apps/desktop/src/styles.css",
+    "repo/tests/unit/studio-app.test.tsx",
+    "status_bundle/status_bundle.latest.json",
+    "status_bundle/status_bundle.v017.json",
+    "status_bundle/status_bundle.v018.json",
+    "status_bundle/status_bundle.v019.json"
+  ],
+  "verification_results": [
+    "corepack pnpm lint passed",
+    "corepack pnpm typecheck passed",
+    "corepack pnpm test passed: 5 files, 32 tests",
+    "corepack pnpm build passed",
+    "Browser smoke passed: immediately after starting compare, Testing generators/progress/ETA/Cancel/all providers were visible",
+    "Browser smoke passed: 5 seconds after starting compare, the screen was still Testing generators, not Choose the best result, with progress/ETA and active statuses visible; no console errors"
+  ],
+  "implementation_notes": [
+    "Direct Compare entry now shows Ready to test generators plus Start test.",
+    "No run means no fake complete provider cards.",
+    "Mock completion is delayed: first provider completes after about 12 seconds, later providers after that.",
+    "Completed runs keep a compact complete summary, so run context does not disappear.",
+    "Prompt behavior remains exact CSV passthrough."
+  ],
+  "repo_health_verdict": "preserved",
+  "remaining_ambiguity": [
+    "This still uses local simulated provider timing until real provider runtime events are wired in."
+  ],
+  "recommended_next_action": "Refresh the app and test Compare again; it should remain visibly active for several seconds.",
+  "fallback_action": "When real provider events are available, replace the local timers with actual job events while keeping the same CompareRun model.",
+  "updated_at": "2026-05-23T16:40:00Z"
+}

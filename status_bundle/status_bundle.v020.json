@@ -1,0 +1,28 @@
+{
+  "bundle_id": "SB-bulkimg-0001",
+  "bundle_version": 20,
+  "project": "bulkIMG / AURORA Asset Studio",
+  "status": "planned",
+  "summary": "Clarify provider comparison connection state. The Compare UI currently shows placeholder previews as if real images were generated, but live image generation is not wired into the desktop screen.",
+  "facts_found": [
+    "Desktop app is a Vite React app with no Electron/Tauri/IPC backend bridge.",
+    "Compare UI sets imageUrl to aurora-preview://providerId and renders letter placeholders.",
+    "providers package default registry uses MockProvider.",
+    "LiveHttpProviderBoundary intentionally returns provider_unavailable for generation.",
+    "api-smoke reports OpenAI text API ready, Gemini and Grok not configured; it does not prove image generation is wired to the desktop UI."
+  ],
+  "bounded_plan": [
+    "Make Compare screen visibly label placeholder cards as demo previews.",
+    "Add calm connection notice that live image generation is not connected in this screen.",
+    "Avoid saying Complete for placeholder-only results.",
+    "Keep prompt passthrough unchanged.",
+    "Update tests and run verification."
+  ],
+  "verification_plan": [
+    "corepack pnpm lint",
+    "corepack pnpm typecheck",
+    "corepack pnpm test",
+    "corepack pnpm build"
+  ],
+  "updated_at": "2026-05-23T17:10:00Z"
+}

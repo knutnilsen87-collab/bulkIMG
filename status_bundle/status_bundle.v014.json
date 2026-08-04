@@ -1,0 +1,25 @@
+{
+  "bundle_id": "SB-bulkimg-0001",
+  "bundle_version": 14,
+  "project": "bulkIMG / AURORA Asset Studio",
+  "status": "implemented_pending_browser_verification",
+  "summary": "Provider comparison now creates a visible running compare run immediately with one job card per selected provider, progress, ETA and Cancel.",
+  "completed": [
+    "Added CompareRun and CompareJob UI model.",
+    "Generator CTA now creates queued jobs for every selected provider before navigating to Compare.",
+    "Compare cards render from selected providers and jobs, including queued, generating, success, failed and cancelled states.",
+    "Compare header shows Testing generators, completed/total count, ETA and Cancel while running.",
+    "Full prompt moved behind Show prompt disclosure.",
+    "Added tests for running state, ETA, cancellation and failed/retry cards."
+  ],
+  "verification_progress": [
+    "corepack pnpm typecheck passed",
+    "corepack pnpm test passed: 5 files, 32 tests"
+  ],
+  "remaining_verification": [
+    "corepack pnpm lint",
+    "corepack pnpm build",
+    "Browser smoke check"
+  ],
+  "updated_at": "2026-05-23T15:50:00Z"
+}

@@ -1,0 +1,24 @@
+{
+  "bundle_id": "SB-bulkimg-0001",
+  "bundle_version": 18,
+  "project": "bulkIMG / AURORA Asset Studio",
+  "status": "implemented_pending_browser_verification",
+  "summary": "Compare no longer shows false completed cards before a run, and mock comparison remains visibly running long enough for users to perceive progress and ETA.",
+  "completed": [
+    "Compare direct entry now shows Ready to test generators and Start test instead of fake complete cards.",
+    "Provider cards remain selected/job based before and during runs.",
+    "Mock running duration extended so Testing generators/progress/ETA remains visible for several seconds.",
+    "Completed state now keeps a compact 3 / 3 complete summary instead of losing all run context.",
+    "Tests updated for ready-to-test and running-state copy."
+  ],
+  "verification_progress": [
+    "corepack pnpm typecheck passed",
+    "corepack pnpm test passed: 5 files, 32 tests"
+  ],
+  "remaining_verification": [
+    "corepack pnpm lint",
+    "corepack pnpm build",
+    "Browser smoke: verify still running after several seconds"
+  ],
+  "updated_at": "2026-05-23T16:30:00Z"
+}

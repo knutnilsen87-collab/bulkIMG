@@ -1,0 +1,17 @@
+{
+  "bundle_id": "SB-bulkimg-0001",
+  "bundle_version": 6,
+  "project": "bulkIMG / AURORA Asset Studio",
+  "status": "succeeded",
+  "summary": "Import Result screen redesigned and verified as a premium guided decision page.",
+  "verification": [
+    "corepack pnpm lint passed",
+    "corepack pnpm typecheck passed",
+    "corepack pnpm test passed: 4 files, 22 tests",
+    "corepack pnpm test:contract passed: 3 tests",
+    "corepack pnpm test:integration passed: 2 tests",
+    "corepack pnpm build passed",
+    "Browser smoke passed with hero/recommendation first and no console errors"
+  ],
+  "updated_at": "2026-05-23T13:45:00Z"
+}

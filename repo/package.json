@@ -2,11 +2,14 @@
   "name": "bulkimg",
   "version": "0.1.0",
   "private": true,
+  "main": "apps/desktop/build-electron/main.cjs",
   "packageManager": "pnpm@9.15.4",
   "type": "module",
   "scripts": {
     "dev": "corepack pnpm --filter @bulkimg/desktop dev",
     "build": "tsc -b && corepack pnpm --filter @bulkimg/desktop build",
+    "build:electron": "esbuild apps/desktop/electron/main.ts --bundle --platform=node --target=node22 --format=cjs --outfile=apps/desktop/build-electron/main.cjs --external:electron",
+    "dist:win": "corepack pnpm run build && corepack pnpm run build:electron && electron-builder --win nsis portable --x64",
     "lint": "tsc -b --pretty false",
     "typecheck": "tsc -b --pretty false",
     "test": "vitest run",
@@ -19,8 +22,49 @@
     "@types/react": "^19.1.5",
     "@types/react-dom": "^19.1.5",
     "@vitejs/plugin-react": "^4.4.1",
+    "electron": "^37.2.0",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.6",
+    "jsdom": "^29.1.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
     "typescript": "^5.8.3",
     "vite": "^6.3.5",
     "vitest": "^3.1.4"
+  },
+  "build": {
+    "appId": "no.bulkimg.studio",
+    "productName": "bulkIMG",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "apps/desktop/build/**/*",
+      "apps/desktop/build-electron/main.cjs",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
   }
 }

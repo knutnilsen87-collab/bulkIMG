@@ -1,0 +1,41 @@
+{
+  "bundle_id": "SB-bulkimg-0001",
+  "bundle_version": 12,
+  "project": "bulkIMG / AURORA Asset Studio",
+  "status": "succeeded",
+  "summary": "Import drop-zone bug fixed and verified. The visible CSV drop area now opens a real CSV file input on click/keyboard activation and accepts dropped CSV files.",
+  "files_changed_for_this_fix": [
+    "repo/apps/desktop/src/studio-app.tsx",
+    "repo/apps/desktop/src/styles.css",
+    "repo/tests/unit/studio-app.test.tsx",
+    "repo/tests/unit/studio-app.upload.test.tsx",
+    "repo/package.json",
+    "repo/pnpm-lock.yaml",
+    "status_bundle/status_bundle.latest.json",
+    "status_bundle/status_bundle.v010.json",
+    "status_bundle/status_bundle.v011.json",
+    "status_bundle/status_bundle.v012.json"
+  ],
+  "verification_results": [
+    "corepack pnpm lint passed",
+    "corepack pnpm typecheck passed",
+    "corepack pnpm test passed: 5 files, 28 tests",
+    "corepack pnpm test:contract passed: 3 tests",
+    "corepack pnpm test:integration passed: 2 tests",
+    "corepack pnpm build passed",
+    "Browser smoke passed: live page has input[type=file], accept .csv,text/csv, accessible Choose CSV file label, role=button drop-zone, keyboard tabIndex and no console errors"
+  ],
+  "bugfix_notes": [
+    "Clicking the drop-zone calls the hidden CSV input click handler.",
+    "Dropping a CSV file imports it and keeps CSV details collapsed.",
+    "CSV parsing preserves exact prompt text from the uploaded file.",
+    "Provider generation logic and prompt behavior were not changed."
+  ],
+  "repo_health_verdict": "preserved",
+  "remaining_ambiguity": [
+    "The native OS file picker itself cannot be visually inspected in automated browser smoke, but the DOM, click bridge and drop handler are covered by tests."
+  ],
+  "recommended_next_action": "Try clicking the drop-zone or dragging a .csv file onto it in the running app.",
+  "fallback_action": "If the browser still blocks the native file dialog, expose the input as a visible 'Choose file' button while keeping the same handler.",
+  "updated_at": "2026-05-23T15:20:00Z"
+}

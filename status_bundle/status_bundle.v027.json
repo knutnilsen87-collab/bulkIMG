@@ -1,0 +1,157 @@
+{
+  "bundle_id": "SB-bulkimg-0001",
+  "bundle_version": 27,
+  "project": "bulkIMG / AURORA Asset Studio",
+  "status": "failed",
+  "summary": "Runtime error captured automatically: Provider generation failed.",
+  "facts_found": [
+    "The previous Compare screen was not producing real provider images; it rendered local placeholder previews.",
+    "A Vite server-side API bridge now exposes /api/providers/status and /api/compare/generate without exposing API keys to the browser.",
+    "ChatGPT/OpenAI is configured and returned a real data:image/png;base64 PNG from /api/compare/generate.",
+    "Gemini is not configured in the current environment; GEMINI_API_KEY, GOOGLE_API_KEY, or GOOGLE_GENERATIVE_AI_API_KEY is missing.",
+    "Grok/xAI is not configured in the current environment; XAI_API_KEY or GROK_API_KEY is missing.",
+    "The browser Compare flow now shows Testing generators immediately, renders one job card per selected provider, and replaces the ChatGPT card with a real generated image when complete.",
+    "Failed provider results returned by /api/compare/generate now trigger a status_bundle update with source, providerId, message, model, duration, prompt preview, and timestamp.",
+    "The status_bundle writer locates the canonical status_bundle directory by walking upward from the Vite server working directory.",
+    "Status bundle writes are best-effort so a diagnostic write failure cannot hide the original provider result from the UI.",
+    "Runtime error from provider_comparison/gemini: gemini API key is not configured.",
+    "Runtime error from provider_comparison/grok: grok API key is not configured.",
+    "Provider errors are recorded as each provider finishes, so a fast failure does not wait for slower provider calls to complete.",
+    "Status bundle writes are serialized in-process to avoid concurrent runtime errors reusing the same version number.",
+    "Current runtime status confirms ChatGPT/OpenAI is configured while Gemini and Grok are missing API keys.",
+    "Generator selection now filters comparison candidates to providers with ready capabilities and valid or not-required credentials.",
+    "When exactly one provider is ready, the UI offers a direct generation path instead of starting a guaranteed failed comparison.",
+    "Runtime error from provider_comparison/grok: Provider generation failed."
+  ],
+  "implementation_notes": [
+    "Added typed provider API contracts for provider status and generation results.",
+    "Added server-side provider generation routes for ChatGPT/OpenAI, Gemini, and Grok/xAI.",
+    "Updated Compare UI to call the live generation route instead of local simulated completion.",
+    "Updated provider cards to render real generated image URLs and keep failed provider cards visible with Retry.",
+    "Updated generator selection to read provider status from the local API bridge and remove mock model labels from the UI.",
+    "Preserved exact prompt passthrough; no style prefix, negative prompt, hidden prompt engineering, or provider-specific rewrite was introduced.",
+    "Added updateStatusBundleWithErrors to write status_bundle.latest.json and the next status_bundle.vNNN snapshot.",
+    "Wired provider comparison failures and API-level exceptions to the status_bundle updater.",
+    "Added a unit test that verifies latest and versioned status_bundle snapshots are written with the provider error payload.",
+    "Provider generation now uses generateProviderImageAndRecordError so failed provider jobs record status_bundle diagnostics immediately.",
+    "Added an in-process status_bundle write queue for runtime error snapshots.",
+    "Added canGenerateWithProvider and used it to derive selected comparison providers from readiness, not just enabled state.",
+    "Disabled unavailable provider cards in the generator picker while keeping their credential status visible in details.",
+    "Added a regression test for the ChatGPT-only provider readiness state."
+  ],
+  "verification_results": [
+    "corepack pnpm lint: passed",
+    "corepack pnpm typecheck: passed",
+    "corepack pnpm test: passed, 5 files and 33 tests",
+    "corepack pnpm build: passed",
+    "GET /api/providers/status: ChatGPT configured, Gemini not configured, Grok not configured",
+    "POST /api/compare/generate with ChatGPT: success, returned data:image/png;base64 PNG, 1832866 characters, duration 11913ms",
+    "Browser smoke: after starting all selected providers, UI showed Testing generators, 0 / 3 complete, Estimating time, Cancel, and three provider cards immediately",
+    "Browser smoke: final state showed one real ChatGPT generated image, Gemini failed, Grok failed, and 3 / 3 complete",
+    "Browser smoke after final patch: generator selection shows no mock model labels; ChatGPT shows credentials valid while Gemini and Grok show credentials missing in details",
+    "corepack pnpm vitest run tests/unit/status-bundle.test.ts: passed, 1 file and 1 test",
+    "corepack pnpm test: passed, 6 files and 34 tests",
+    "status_bundle auto-updated after runtime error at 2026-05-23T20:16:27.964Z",
+    "status_bundle auto-updated after runtime error at 2026-05-23T20:16:27.974Z",
+    "corepack pnpm typecheck after immediate-error update: passed",
+    "corepack pnpm test after immediate-error update: passed, 6 files and 34 tests",
+    "corepack pnpm build after immediate-error update: passed",
+    "corepack pnpm typecheck after ChatGPT-only UI update: passed",
+    "corepack pnpm test after ChatGPT-only UI update: passed, 6 files and 35 tests",
+    "corepack pnpm build after ChatGPT-only UI update: passed",
+    "status_bundle auto-updated after runtime error at 2026-05-23T20:41:08.853Z"
+  ],
+  "repo_health": {
+    "verdict": "preserved",
+    "notes": [
+      "Provider generation logic was added as a narrow Vite server plugin instead of duplicating provider abstractions in the React client.",
+      "API keys remain server-side.",
+      "Existing prompt passthrough contracts remain intact.",
+      "Gemini and Grok are honestly surfaced as unconfigured instead of showing fake images.",
+      "The status_bundle updater is scoped to the existing Vite server bridge and does not expose API keys to the browser.",
+      "Provider responses remain user-visible even if status_bundle persistence fails.",
+      "UI selection now matches the server-side provider readiness state, avoiding avoidable runtime failures for missing credentials."
+    ]
+  },
+  "remaining_ambiguity": [
+    "Gemini and Grok require real API keys in the local environment before they can produce images.",
+    "Provider-specific production image model names may need adjustment after the corresponding keys are available.",
+    "The current Vite server bridge is suitable for local desktop/dev use; packaging into a real desktop runtime may require a dedicated backend process.",
+    "Automatic status_bundle updates make runtime provider errors visible immediately, but the underlying provider key/model issue must still be corrected by configuration or code changes.",
+    "Latest runtime error must be corrected before claiming the provider comparison is fully healthy.",
+    "Real Gemini and Grok comparisons still require configuring their API keys before those providers can be enabled for comparison."
+  ],
+  "updated_at": "2026-05-23T20:41:08.853Z",
+  "error_state": {
+    "status": "active",
+    "latest_error": {
+      "source": "provider_comparison",
+      "providerId": "grok",
+      "message": "Provider generation failed.",
+      "context": {
+        "durationMs": 170,
+        "model": "grok-imagine-image-quality",
+        "promptPreview": "Audit test icon: one small red circle on transparent background"
+      },
+      "occurredAt": "2026-05-23T20:41:08.853Z"
+    },
+    "recent_errors": [
+      {
+        "source": "provider_comparison",
+        "providerId": "grok",
+        "message": "Provider generation failed.",
+        "context": {
+          "durationMs": 170,
+          "model": "grok-imagine-image-quality",
+          "promptPreview": "Audit test icon: one small red circle on transparent background"
+        },
+        "occurredAt": "2026-05-23T20:41:08.853Z"
+      },
+      {
+        "source": "provider_comparison",
+        "providerId": "grok",
+        "message": "grok API key is not configured.",
+        "context": {
+          "durationMs": 0,
+          "model": "grok-imagine-image-quality",
+          "promptPreview": "Create a premium mobile game background asset for a cozy magical forest match-3 puzzle game. Create a main magical forest gameplay background with soft moss,..."
+        },
+        "occurredAt": "2026-05-23T20:16:27.974Z"
+      },
+      {
+        "source": "provider_comparison",
+        "providerId": "gemini",
+        "message": "gemini API key is not configured.",
+        "context": {
+          "durationMs": 0,
+          "model": "gemini-3.1-flash-image-preview",
+          "promptPreview": "Create a premium mobile game background asset for a cozy magical forest match-3 puzzle game. Create a main magical forest gameplay background with soft moss,..."
+        },
+        "occurredAt": "2026-05-23T20:16:27.964Z"
+      }
+    ],
+    "recommended_next_action": "Correct the latest runtime error, then rerun the affected provider comparison."
+  },
+  "current_audit": {
+    "started_at": "2026-05-23T20:38:24.752Z",
+    "scope": [
+      "startup",
+      "csv_import",
+      "csv_validation",
+      "exact_prompt_passthrough",
+      "provider_status",
+      "generator_selection",
+      "provider_comparison",
+      "winner_selection",
+      "batch_generation",
+      "review",
+      "export",
+      "settings",
+      "error_handling",
+      "status_bundle_runtime_updates",
+      "command_palette",
+      "accessibility_smoke"
+    ],
+    "rule": "observe_record_classify_before_product_fixes"
+  }
+}

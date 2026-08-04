@@ -1,0 +1,24 @@
+{
+  "bundle_id": "SB-bulkimg-0001",
+  "bundle_version": 5,
+  "project": "bulkIMG / AURORA Asset Studio",
+  "status": "planned",
+  "summary": "Import Result redesign started. Ownership inspected: current ImportScreen, Panel, Status, demo asset data and provider data live in repo/apps/desktop/src/main.tsx; no reusable UI module exists yet.",
+  "bounded_plan": [
+    "Move Import-specific screen, summary and representative sample selection into repo/apps/desktop/src/import-screen.tsx.",
+    "Redesign Import Result as hero decision area, workflow strip, recommendation card, sample cards, secondary details table and decision inspector.",
+    "Preserve exact CSV prompt passthrough copy and avoid prompt mutation logic.",
+    "Add focused tests for rendering, counts, sample selection, table preservation, blocked-row filtering and no prompt mutation.",
+    "Run lint, typecheck, tests, contract/integration checks, build and browser smoke."
+  ],
+  "verification_plan": [
+    "corepack pnpm lint",
+    "corepack pnpm typecheck",
+    "corepack pnpm test",
+    "corepack pnpm test:contract",
+    "corepack pnpm test:integration",
+    "corepack pnpm build",
+    "Browser smoke check of Import page"
+  ],
+  "updated_at": "2026-05-23T13:15:00Z"
+}

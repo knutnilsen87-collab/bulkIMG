@@ -1,0 +1,798 @@
+{
+  "bundle_id": "SB-bulkimg-0001",
+  "bundle_version": 74,
+  "project": "bulkIMG / AURORA Asset Studio",
+  "status": "failed",
+  "summary": "Runtime error captured automatically: HTTP 429: Rate limit reached for gpt-image-1 (for limit gpt-image) in organization org-QFyK5vxaPKQAMMdOPU2AULNI on input-images per min: Limit 5, Used 5, Requested 1. Please try again in 12s. Visit https://platform.openai.com/account/rate-limits to learn more.",
+  "facts_found": [
+    "App starts at http://127.0.0.1:5174/ and shows the Import screen.",
+    "Static checks pass: lint, typecheck, unit, contract, integration, and build.",
+    "GET /api/providers/status returns configured true for ChatGPT, Gemini, and Grok, but this only proves key presence.",
+    "POST /api/compare/generate with all three providers returned a real ChatGPT PNG data URL, Gemini quota failure, and Grok generic failure.",
+    "Compare UI displays job cards and renders the real ChatGPT image while keeping failed provider cards visible.",
+    "Provider card details show exact prompt text with no observed mutation.",
+    "Choosing ChatGPT updates the local Generate screen provider name.",
+    "Batch generation screen shows static 42% UI and does not create output files.",
+    "Review uses filename-initial placeholders instead of generated images.",
+    "Export button did not create repo/exports or any output package.",
+    "Settings says all providers are connected even when Gemini/Grok generation fails.",
+    "status_bundle runtime updates work and created provider-error snapshots during audit.",
+    "No API keys were observed in UI text, status_bundle, or command output.",
+    "Import ready state previously had no visible control to upload a replacement CSV or start over.",
+    "Import ready state now includes Upload new CSV and Start over controls.",
+    "Uploading a replacement CSV resets compareRun, winner selection, and generationStarted state so old comparison/generation state does not leak into the new CSV batch.",
+    "Provider status now distinguishes configured, ready, missing_key, key_present_unverified, failed_probe, and quota_blocked instead of treating key presence as readiness.",
+    "Generator selection gates unavailable providers; browser smoke showed ChatGPT ready while Gemini and Grok were key_present_unverified and disabled.",
+    "Batch generation now runs through /api/batch/start, writes generated PNG files under repo/generated, and exposes job status/pause/resume/stop endpoints.",
+    "Review now renders generated image URLs and stores approve/reject/regenerate decisions against generated candidates.",
+    "Export now writes approved generated assets and a manifest under repo/exports/latest.",
+    "CSV empty import no longer falls back to demo data; duplicate filenames now become warnings.",
+    "Command palette Escape handling is covered by regression tests.",
+    "User clarified Gemini and Grok must function as DoD requirements.",
+    "As of this pass, /api/providers/status reports ChatGPT ready and Gemini/Grok key_present_unverified.",
+    "Previous v034 top-line status was too optimistic for the clarified provider requirement.",
+    "Runtime error from provider_comparison/gemini: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-3.1-flash-image\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-3.1-flash-image\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-3.1-flash-image\nPlease retry in 54.263635848s.",
+    "Runtime error from provider_comparison/grok: Provider generation failed.",
+    "Runtime error from provider_comparison/grok: HTTP 403: Grok generation failed; provider returned no response body. Check API key permissions, billing, and image-model access.",
+    "Runtime error from provider_comparison/gemini: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-3.1-flash-image\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-3.1-flash-image\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-3.1-flash-image\nPlease retry in 4...",
+    "Runtime error from provider_comparison/gemini: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-3.1-flash-image\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-3.1-flash-image\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-3.1-flash-image\nPlease retry in 3...",
+    "Official Gemini image generation contract for gemini-3.1-flash-image-preview matches the implemented generateContent route with responseModalities Image.",
+    "Official xAI image generation contract supports grok-imagine-image-quality at /v1/images/generations and b64_json response format.",
+    "Direct xAI /v1/image-generation-models probe with the configured key returned HTTP 403 and an empty body.",
+    "Direct xAI /v1/images/generations with grok-imagine-image-quality and grok-imagine-image returned HTTP 403 and an empty body.",
+    "Direct Gemini generateContent with the configured key returned HTTP 429 RESOURCE_EXHAUSTED with free-tier image quota limit 0.",
+    "Local /api/providers/status now reports Gemini quota_blocked after live failure and Grok failed_probe with HTTP 403 access guidance.",
+    "Grok generation errors now preserve HTTP 403 and explain image-model access/billing/permission instead of generic Provider generation failed.",
+    "Runtime error from provider_comparison/chatgpt: Rate limit reached for gpt-image-1 (for limit gpt-image) in organization org-QFyK5vxaPKQAMMdOPU2AULNI on input-images per min: Limit 5, Used 5, Requested 1. Please try again in 12s. Visit https://platform.openai.com/account/rate-limits to learn more.",
+    "Runtime error from provider_comparison/chatgpt: HTTP 429: Rate limit reached for gpt-image-1 (for limit gpt-image) in organization org-QFyK5vxaPKQAMMdOPU2AULNI on input-images per min: Limit 5, Used 5, Requested 1. Please try again in 12s. Visit https://platform.openai.com/account/rate-limits to learn more."
+  ],
+  "implementation_notes": [
+    "Added typed provider API contracts for provider status and generation results.",
+    "Added server-side provider generation routes for ChatGPT/OpenAI, Gemini, and Grok/xAI.",
+    "Updated Compare UI to call the live generation route instead of local simulated completion.",
+    "Updated provider cards to render real generated image URLs and keep failed provider cards visible with Retry.",
+    "Updated generator selection to read provider status from the local API bridge and remove mock model labels from the UI.",
+    "Preserved exact prompt passthrough; no style prefix, negative prompt, hidden prompt engineering, or provider-specific rewrite was introduced.",
+    "Added updateStatusBundleWithErrors to write status_bundle.latest.json and the next status_bundle.vNNN snapshot.",
+    "Wired provider comparison failures and API-level exceptions to the status_bundle updater.",
+    "Added a unit test that verifies latest and versioned status_bundle snapshots are written with the provider error payload.",
+    "Provider generation now uses generateProviderImageAndRecordError so failed provider jobs record status_bundle diagnostics immediately.",
+    "Added an in-process status_bundle write queue for runtime error snapshots.",
+    "Added canGenerateWithProvider and used it to derive selected comparison providers from readiness, not just enabled state.",
+    "Disabled unavailable provider cards in the generator picker while keeping their credential status visible in details.",
+    "Added a regression test for the ChatGPT-only provider readiness state.",
+    "Added a hidden CSV file input to the imported/ready state and wired Upload new CSV to the existing CSV parser.",
+    "Added Start over action that returns to the initial drop-zone import screen.",
+    "Added regression assertions for Upload new CSV, Start over, and Upload new CSV file accessibility label in the imported state.",
+    "Extended provider-api contracts with readiness status, batch job, generated candidate, and export response types.",
+    "Added runtime batch job and export routes to the Vite desktop middleware with repo-root output resolution.",
+    "Updated StudioApp generation, review, settings, and export views to consume runtime state instead of placeholders.",
+    "Added regression coverage for duplicate/empty CSV handling, dynamic generation progress, disabled export without real generated files, settings readiness labels, and Ctrl+K/Escape.",
+    "Added providerRuntimeHealth cache so live provider generation success/failure updates provider readiness status.",
+    "Changed xAI/Grok generation requests to include response_format b64_json and aspect_ratio 1:1.",
+    "Added HTTP status-aware provider error extraction for empty provider error bodies.",
+    "Changed batch gating to allow configured key_present_unverified providers while still blocking missing_key, quota_blocked, and failed_probe states.",
+    "Changed UI canGenerateWithProvider to allow key_present_unverified attempts but block known quota/access failures."
+  ],
+  "verification_results": [
+    "corepack pnpm lint: passed",
+    "corepack pnpm typecheck: passed",
+    "corepack pnpm test: passed, 6 files and 35 tests",
+    "corepack pnpm test:contract: passed, 1 file and 3 tests",
+    "corepack pnpm test:integration: passed, 1 file and 2 tests",
+    "corepack pnpm build: passed",
+    "GET /api/providers/status: endpoint passed but readiness semantics failed; all providers configured true",
+    "POST /api/compare/generate audit prompt: ChatGPT success, Gemini quota failure, Grok generic failure",
+    "Browser smoke startup: Import screen visible",
+    "Browser smoke compare: ChatGPT image rendered; Gemini failed card visible",
+    "Browser smoke generate: Start/Pause/Stop toggled UI only; static 42% observed",
+    "Browser smoke review: placeholders observed instead of real generated images",
+    "Browser smoke export: no output folder created",
+    "Browser smoke settings: all providers displayed connected despite runtime failures",
+    "status_bundle runtime update: provider failures advanced latest version from audit start and wrote provider error entries",
+    "corepack pnpm vitest run tests/unit/studio-app.test.tsx tests/unit/studio-app.upload.test.tsx: passed, 2 files and 22 tests",
+    "corepack pnpm typecheck after CSV reimport fix: passed",
+    "corepack pnpm test after CSV reimport fix: passed, 6 files and 35 tests",
+    "corepack pnpm build after CSV reimport fix: passed",
+    "Browser smoke after CSV reimport fix: startup Import screen still visible at http://127.0.0.1:5176/",
+    "corepack pnpm lint: passed after DoD implementation",
+    "corepack pnpm typecheck: passed after DoD implementation",
+    "corepack pnpm test: passed after DoD implementation, 6 files and 40 tests",
+    "corepack pnpm test:contract: passed after DoD implementation, 1 file and 3 tests",
+    "corepack pnpm test:integration: passed after DoD implementation, 1 file and 2 tests",
+    "corepack pnpm build: passed after DoD implementation",
+    "Browser smoke at http://127.0.0.1:5178/: Import screen visible",
+    "Browser smoke generator gating: ChatGPT ready; Gemini and Grok key_present_unverified and disabled",
+    "Live batch smoke: ChatGPT generated one PNG under repo/generated and /api/generated served it with HTTP 200",
+    "Live export smoke: /api/export wrote repo/exports/latest/manifest.json and one approved PNG asset",
+    "status_bundle auto-updated after runtime error at 2026-05-26T14:46:05.057Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T14:46:06.006Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T14:50:11.679Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T14:50:12.621Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T14:51:28.143Z",
+    "corepack pnpm typecheck: passed after Gemini/Grok provider error handling changes",
+    "corepack pnpm test: passed after Gemini/Grok provider error handling changes, 6 files and 40 tests",
+    "corepack pnpm build: passed after Gemini/Grok provider error handling changes",
+    "GET /api/providers/status on http://127.0.0.1:5179: ChatGPT ready, Gemini quota_blocked after live test, Grok failed_probe HTTP 403",
+    "POST /api/compare/generate gemini on http://127.0.0.1:5179: failed with HTTP 429 quota limit 0",
+    "POST /api/compare/generate grok on http://127.0.0.1:5179: failed with HTTP 403 no response body and image-model access guidance",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:00:54.395Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:00:54.572Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:00:54.771Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:00:54.994Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:00:55.178Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:00:55.393Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:00:55.598Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:00:55.797Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:00:55.984Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:00:56.237Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:00:56.415Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:00:56.588Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:00:56.768Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:00:56.968Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:00:57.188Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:00:57.400Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:00:57.615Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:01:02.384Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:01:02.592Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:01:02.799Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:01:03.241Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:01:04.042Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:01:04.248Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:01:04.472Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:01:04.680Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:01:04.916Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:01:05.156Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:01:05.356Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:01:05.555Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:01:05.753Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:01:05.981Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:01:06.188Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:01:06.382Z",
+    "status_bundle auto-updated after runtime error at 2026-05-26T15:01:06.593Z"
+  ],
+  "repo_health": {
+    "verdict": "preserved",
+    "notes": [
+      "Audit did not intentionally change product code.",
+      "Added audit documentation under docs/audits.",
+      "Added status_bundle v026 audit start and v032 final audit summary; runtime provider failures created intervening snapshots.",
+      "Existing unrelated/uncommitted product changes were preserved.",
+      "No API keys were written to audit docs or status_bundle.",
+      "CSV reimport fix is scoped to ImportStep state/actions and does not alter provider generation contracts.",
+      "Product remains audited_partial because batch generation, review, export, provider readiness, and settings gaps are still open."
+    ]
+  },
+  "remaining_ambiguity": [
+    "Browser wrapper could not automate actual file picker upload or keyboard shortcuts; CSV browser upload needs Playwright E2E verification.",
+    "Grok root cause remains unknown until server route preserves xAI response status/body safely.",
+    "Gemini may work after quota/billing changes, but current account state blocks generation.",
+    "Prompt passthrough was verified by visible details/code/API input, but full network interception from browser was blocked by wrapper limitations.",
+    "Browser wrapper still cannot automate native file picker upload in this environment; reimport control is verified by rendered markup/unit tests and startup browser smoke, not native picker automation.",
+    "Latest runtime error must be corrected before claiming the provider comparison is fully healthy."
+  ],
+  "updated_at": "2026-05-26T15:01:06.593Z",
+  "error_state": {
+    "status": "active",
+    "latest_error": {
+      "source": "provider_comparison",
+      "providerId": "chatgpt",
+      "message": "HTTP 429: Rate limit reached for gpt-image-1 (for limit gpt-image) in organization org-QFyK5vxaPKQAMMdOPU2AULNI on input-images per min: Limit 5, Used 5, Requested 1. Please try again in 12s. Visit https://platform.openai.com/account/rate-limits to learn more.",
+      "context": {
+        "durationMs": 207,
+        "model": "gpt-image-1",
+        "promptPreview": "Create a premium mobile game overlay asset for a cozy magical forest match-3 puzzle game. Create a rounded lush green moss patch objective with tiny leaf det..."
+      },
+      "occurredAt": "2026-05-26T15:01:06.593Z"
+    },
+    "recent_errors": [
+      {
+        "source": "provider_comparison",
+        "providerId": "chatgpt",
+        "message": "HTTP 429: Rate limit reached for gpt-image-1 (for limit gpt-image) in organization org-QFyK5vxaPKQAMMdOPU2AULNI on input-images per min: Limit 5, Used 5, Requested 1. Please try again in 12s. Visit https://platform.openai.com/account/rate-limits to learn more.",
+        "context": {
+          "durationMs": 207,
+          "model": "gpt-image-1",
+          "promptPreview": "Create a premium mobile game overlay asset for a cozy magical forest match-3 puzzle game. Create a rounded lush green moss patch objective with tiny leaf det..."
+        },
+        "occurredAt": "2026-05-26T15:01:06.593Z"
+      },
+      {
+        "source": "provider_comparison",
+        "providerId": "chatgpt",
+        "message": "HTTP 429: Rate limit reached for gpt-image-1 (for limit gpt-image) in organization org-QFyK5vxaPKQAMMdOPU2AULNI on input-images per min: Limit 5, Used 5, Requested 1. Please try again in 12s. Visit https://platform.openai.com/account/rate-limits to learn more.",
+        "context": {
+          "durationMs": 191,
+          "model": "gpt-image-1",
+          "promptPreview": "Create a premium mobile game tile asset for a cozy magical forest match-3 puzzle game. Create a complete match-3 tile with a soft square moss-stone base and ..."
+        },
+        "occurredAt": "2026-05-26T15:01:06.382Z"
+      },
+      {
+        "source": "provider_comparison",
+        "providerId": "chatgpt",
+        "message": "HTTP 429: Rate limit reached for gpt-image-1 (for limit gpt-image) in organization org-QFyK5vxaPKQAMMdOPU2AULNI on input-images per min: Limit 5, Used 5, Requested 1. Please try again in 12s. Visit https://platform.openai.com/account/rate-limits to learn more.",
+        "context": {
+          "durationMs": 204,
+          "model": "gpt-image-1",
+          "promptPreview": "Create a premium mobile game tile asset for a cozy magical forest match-3 puzzle game. Create a complete match-3 tile with a soft square moss-stone base and ..."
+        },
+        "occurredAt": "2026-05-26T15:01:06.188Z"
+      },
+      {
+        "source": "provider_comparison",
+        "providerId": "chatgpt",
+        "message": "HTTP 429: Rate limit reached for gpt-image-1 (for limit gpt-image) in organization org-QFyK5vxaPKQAMMdOPU2AULNI on input-images per min: Limit 5, Used 5, Requested 1. Please try again in 12s. Visit https://platform.openai.com/account/rate-limits to learn more.",
+        "context": {
+          "durationMs": 225,
+          "model": "gpt-image-1",
+          "promptPreview": "Create a premium mobile game tile asset for a cozy magical forest match-3 puzzle game. Create a complete match-3 tile with a soft square moss-stone base and ..."
+        },
+        "occurredAt": "2026-05-26T15:01:05.981Z"
+      },
+      {
+        "source": "provider_comparison",
+        "providerId": "chatgpt",
+        "message": "HTTP 429: Rate limit reached for gpt-image-1 (for limit gpt-image) in organization org-QFyK5vxaPKQAMMdOPU2AULNI on input-images per min: Limit 5, Used 5, Requested 1. Please try again in 12s. Visit https://platform.openai.com/account/rate-limits to learn more.",
+        "context": {
+          "durationMs": 194,
+          "model": "gpt-image-1",
+          "promptPreview": "Create a premium mobile game tile asset for a cozy magical forest match-3 puzzle game. Create a complete match-3 tile with a soft square moss-stone base and ..."
+        },
+        "occurredAt": "2026-05-26T15:01:05.753Z"
+      },
+      {
+        "source": "provider_comparison",
+        "providerId": "chatgpt",
+        "message": "HTTP 429: Rate limit reached for gpt-image-1 (for limit gpt-image) in organization org-QFyK5vxaPKQAMMdOPU2AULNI on input-images per min: Limit 5, Used 5, Requested 1. Please try again in 12s. Visit https://platform.openai.com/account/rate-limits to learn more.",
+        "context": {
+          "durationMs": 196,
+          "model": "gpt-image-1",
+          "promptPreview": "Create a premium mobile game tile asset for a cozy magical forest match-3 puzzle game. Create a complete match-3 tile with a soft square moss-stone base and ..."
+        },
+        "occurredAt": "2026-05-26T15:01:05.555Z"
+      },
+      {
+        "source": "provider_comparison",
+        "providerId": "chatgpt",
+        "message": "HTTP 429: Rate limit reached for gpt-image-1 (for limit gpt-image) in organization org-QFyK5vxaPKQAMMdOPU2AULNI on input-images per min: Limit 5, Used 5, Requested 1. Please try again in 12s. Visit https://platform.openai.com/account/rate-limits to learn more.",
+        "context": {
+          "durationMs": 198,
+          "model": "gpt-image-1",
+          "promptPreview": "Create a premium mobile game tile asset for a cozy magical forest match-3 puzzle game. Create a complete match-3 tile with a soft square moss-stone base and ..."
+        },
+        "occurredAt": "2026-05-26T15:01:05.356Z"
+      },
+      {
+        "source": "provider_comparison",
+        "providerId": "chatgpt",
+        "message": "HTTP 429: Rate limit reached for gpt-image-1 (for limit gpt-image) in organization org-QFyK5vxaPKQAMMdOPU2AULNI on input-images per min: Limit 5, Used 5, Requested 1. Please try again in 12s. Visit https://platform.openai.com/account/rate-limits to learn more.",
+        "context": {
+          "durationMs": 236,
+          "model": "gpt-image-1",
+          "promptPreview": "Create a premium mobile game tile asset for a cozy magical forest match-3 puzzle game. Create an objective tile base with subtle moss/leaf accents under the ..."
+        },
+        "occurredAt": "2026-05-26T15:01:05.156Z"
+      },
+      {
+        "source": "provider_comparison",
+        "providerId": "chatgpt",
+        "message": "HTTP 429: Rate limit reached for gpt-image-1 (for limit gpt-image) in organization org-QFyK5vxaPKQAMMdOPU2AULNI on input-images per min: Limit 5, Used 5, Requested 1. Please try again in 12s. Visit https://platform.openai.com/account/rate-limits to learn more.",
+        "context": {
+          "durationMs": 232,
+          "model": "gpt-image-1",
+          "promptPreview": "Create a premium mobile game tile asset for a cozy magical forest match-3 puzzle game. Create a locked tile base with subtle root or vine lock markings integ..."
+        },
+        "occurredAt": "2026-05-26T15:01:04.916Z"
+      },
+      {
+        "source": "provider_comparison",
+        "providerId": "chatgpt",
+        "message": "HTTP 429: Rate limit reached for gpt-image-1 (for limit gpt-image) in organization org-QFyK5vxaPKQAMMdOPU2AULNI on input-images per min: Limit 5, Used 5, Requested 1. Please try again in 12s. Visit https://platform.openai.com/account/rate-limits to learn more.",
+        "context": {
+          "durationMs": 205,
+          "model": "gpt-image-1",
+          "promptPreview": "Create a premium mobile game tile asset for a cozy magical forest match-3 puzzle game. Create an inactive tile state with muted desaturated sage-gray moss-st..."
+        },
+        "occurredAt": "2026-05-26T15:01:04.680Z"
+      }
+    ],
+    "recommended_next_action": "Correct the latest runtime error, then rerun the affected provider comparison."
+  },
+  "current_audit": {
+    "started_at": "2026-05-23T20:38:24.752Z",
+    "scope": [
+      "startup",
+      "csv_import",
+      "csv_validation",
+      "exact_prompt_passthrough",
+      "provider_status",
+      "generator_selection",
+      "provider_comparison",
+      "winner_selection",
+      "batch_generation",
+      "review",
+      "export",
+      "settings",
+      "error_handling",
+      "status_bundle_runtime_updates",
+      "command_palette",
+      "accessibility_smoke"
+    ],
+    "rule": "observe_record_classify_before_product_fixes"
+  },
+  "features_tested": [
+    "startup",
+    "csv_import",
+    "csv_validation",
+    "exact_prompt_passthrough",
+    "provider_status",
+    "generator_selection",
+    "provider_comparison",
+    "real_image_generation",
+    "side_by_side_comparison",
+    "winner_selection",
+    "apply_winner",
+    "batch_generation",
+    "start_pause_stop",
+    "retry_failed",
+    "generated_preview",
+    "review_gallery",
+    "approve_reject_regenerate",
+    "export",
+    "settings_credentials",
+    "error_handling",
+    "status_bundle_runtime_updates",
+    "command_palette",
+    "accessibility_smoke",
+    "no_prompt_mutation"
+  ],
+  "passing_features": [
+    "app_startup",
+    "static_typecheck_tests_build",
+    "ChatGPT_compare_image_generation",
+    "failed_provider_cards_visible",
+    "visible_prompt_passthrough_in_compare_details",
+    "status_bundle_runtime_provider_error_updates",
+    "basic_navigation",
+    "no_observed_api_key_leak",
+    "CSV_reimport_control_available_in_import_ready_state",
+    "truthful_provider_readiness_labels",
+    "runtime_batch_generation_file_output",
+    "review_real_generated_image_gallery",
+    "approved_asset_export_manifest",
+    "CSV_empty_file_handling",
+    "CSV_duplicate_filename_warning",
+    "command_palette_keyboard_close"
+  ],
+  "failing_features": [
+    "Gemini_live_generation",
+    "Grok_live_generation_error_detail",
+    "persistent_winner_strategy",
+    "Grok_live_generation",
+    "Gemini_live_generation_external_quota_blocked",
+    "Grok_live_generation_external_access_denied"
+  ],
+  "configuration_gaps": [
+    "Gemini key/account is present but quota/billing blocks generation: free-tier request/token limit 0.",
+    "Grok key appears present but generation still fails; exact cause unknown because route returns generic error.",
+    "Gemini configured key returns HTTP 429 RESOURCE_EXHAUSTED with free-tier image quota limit 0 for gemini-3.1-flash-image.",
+    "xAI configured key returns HTTP 403 with empty body for both model listing and image generation; key needs image-model access/billing/permissions."
+  ],
+  "runtime_wiring_gaps": [
+    "GenerateStep has no runtime batch generation call and uses static progress.",
+    "ReviewStep is not wired to generated candidate images.",
+    "ExportStep has no runtime export handler.",
+    "SettingsStep is not wired to credential management or readiness probe details.",
+    "Winner selection is local state rather than persisted strategy in desktop runtime."
+  ],
+  "critical_blockers": [
+    "Gemini_live_generation_required",
+    "Grok_live_generation_required",
+    "Gemini_billing_or_quota_required",
+    "xAI_image_model_access_required"
+  ],
+  "issue_backlog": [
+    {
+      "id": "BUG-001",
+      "severity": "high_priority",
+      "title": "Provider status reports key presence as generation readiness",
+      "area": "Provider status / Settings",
+      "repro_steps": [
+        "Start dev server",
+        "GET /api/providers/status",
+        "Open Settings",
+        "Run comparison with Gemini and ChatGPT"
+      ],
+      "expected": "Providers distinguish key present from generation-ready; Settings shows actionable readiness.",
+      "actual": "All providers reported configured true and Settings said connected, while Gemini/Grok failed generation.",
+      "evidence": [
+        "GET /api/providers/status returned configured true for chatgpt, gemini, grok",
+        "Settings text: Gemini / Imagen: connected; ChatGPT Images: connected; Grok: connected",
+        "Gemini runtime generation failed with quota error"
+      ],
+      "likely_root_cause": "wrong_provider_status",
+      "recommended_fix": "Add provider readiness/probe states and update Settings/Generator selection to use readiness, not env-var presence.",
+      "verification_after_fix": [
+        "Provider status shows ChatGPT ready",
+        "Gemini quota blocked or not ready",
+        "Grok failed probe or ready with actionable message",
+        "Settings no longer says connected for non-ready providers"
+      ]
+    },
+    {
+      "id": "BUG-002",
+      "severity": "configuration_gap",
+      "title": "Gemini key exists but quota/billing blocks generation",
+      "area": "Provider generation",
+      "repro_steps": [
+        "POST /api/compare/generate with providerIds [gemini]",
+        "Use prompt Audit test icon: one small red circle on transparent background"
+      ],
+      "expected": "Gemini returns image or clear quota-blocked readiness state.",
+      "actual": "Gemini returned quota exceeded/free-tier limit 0 message.",
+      "evidence": [
+        "Runtime API result: gemini failed, duration 136ms, quota exceeded for generate_content_free_tier_requests/input_token_count"
+      ],
+      "likely_root_cause": "missing_api_key",
+      "recommended_fix": "Fix Gemini billing/quota or mark provider quota_blocked and block normal comparison.",
+      "verification_after_fix": [
+        "Gemini provider test returns image or quota_blocked status",
+        "No secrets in status_bundle"
+      ]
+    },
+    {
+      "id": "BUG-003",
+      "severity": "high_priority",
+      "title": "Grok generation fails with generic error",
+      "area": "Provider generation",
+      "repro_steps": [
+        "POST /api/compare/generate with providerIds [grok]",
+        "Use short audit prompt"
+      ],
+      "expected": "Grok returns image or actionable provider error.",
+      "actual": "Grok returned Provider generation failed with no provider-specific detail.",
+      "evidence": [
+        "Runtime API result: grok failed, error Provider generation failed, duration 149ms"
+      ],
+      "likely_root_cause": "server_route_failure",
+      "recommended_fix": "Inspect xAI image endpoint/model contract and preserve safe provider response details.",
+      "verification_after_fix": [
+        "Grok failure includes status/body message or success image",
+        "No API key exposure"
+      ]
+    },
+    {
+      "id": "BUG-004",
+      "severity": "critical_blocker",
+      "title": "Batch generation is UI-only and does not generate files",
+      "area": "Generate",
+      "repro_steps": [
+        "Complete comparison",
+        "Choose ChatGPT",
+        "Use for full batch",
+        "Start generation",
+        "Inspect UI and filesystem"
+      ],
+      "expected": "Real batch job runs, per-asset progress updates, output files are written.",
+      "actual": "Static 42% progress appears; no output folder/files created; no batch API route found.",
+      "evidence": [
+        "Generate screen after start: Generating batch 42%, Current file gold_coin_01.png",
+        "repo/exports folder missing",
+        "Only /api/providers/status and /api/compare/generate fetches exist in desktop app"
+      ],
+      "likely_root_cause": "missing_runtime_wiring",
+      "recommended_fix": "Create runtime batch generation endpoint/service and connect GenerateStep to real job/output state.",
+      "verification_after_fix": [
+        "Generate at least two assets",
+        "Output files exist",
+        "Progress reflects actual jobs",
+        "Stop prevents remaining requests"
+      ]
+    },
+    {
+      "id": "BUG-005",
+      "severity": "critical_blocker",
+      "title": "Export button does not create output package",
+      "area": "Export",
+      "repro_steps": [
+        "Open Export",
+        "Click Export",
+        "Check repo/exports or configured target"
+      ],
+      "expected": "Approved assets exported with manifest/metadata; rejected/unapproved excluded.",
+      "actual": "No output folder or files created; Export button has no handler.",
+      "evidence": [
+        "Export screen unchanged after click",
+        "exports folder missing",
+        "ExportStep renders button without onClick handler"
+      ],
+      "likely_root_cause": "missing_runtime_wiring",
+      "recommended_fix": "Wire ExportStep to exporter service after real generated candidates/review decisions exist.",
+      "verification_after_fix": [
+        "Export creates files and manifest",
+        "File count matches approved real assets"
+      ]
+    },
+    {
+      "id": "BUG-006",
+      "severity": "high_priority",
+      "title": "Review gallery is not wired to generated image outputs",
+      "area": "Review",
+      "repro_steps": [
+        "Start generation",
+        "Open Review",
+        "Inspect gallery/preview",
+        "Approve/reject/regenerate"
+      ],
+      "expected": "Review shows real generated thumbnails/previews and persists decisions.",
+      "actual": "Review shows filename initials placeholders and local-only decisions.",
+      "evidence": [
+        "Review screen displayed BL/GO/WO/SE initials",
+        "ReviewStep uses asset filename initials, not imageUrl/file path"
+      ],
+      "likely_root_cause": "incomplete_feature_wiring",
+      "recommended_fix": "Connect ReviewStep to real generated candidates and persisted review decisions.",
+      "verification_after_fix": [
+        "Generated image thumbnails render",
+        "Approve/reject persist",
+        "Regenerate creates a new candidate/version"
+      ]
+    },
+    {
+      "id": "BUG-007",
+      "severity": "high_priority",
+      "title": "Winner/apply strategy is local UI state, not persisted runtime state",
+      "area": "Winner selection",
+      "repro_steps": [
+        "Choose ChatGPT result",
+        "Click Use for full batch",
+        "Navigate/reload"
+      ],
+      "expected": "Provider rule persists and drives batch generation.",
+      "actual": "Generate screen providerName updates locally; no desktop runtime strategy persistence observed.",
+      "evidence": [
+        "Generate showed ChatGPT Images after click",
+        "No desktop route or persistence call exists for compare decision/provider strategy"
+      ],
+      "likely_root_cause": "persistence_bug",
+      "recommended_fix": "Persist compare decisions/provider strategy in runtime store/backend.",
+      "verification_after_fix": [
+        "Reload preserves strategy",
+        "Batch generation uses persisted provider rule"
+      ]
+    },
+    {
+      "id": "BUG-008",
+      "severity": "high_priority",
+      "title": "CSV validation is incomplete and empty CSV can fall back to demo data",
+      "area": "CSV import/validation",
+      "repro_steps": [
+        "Import duplicate filename CSV",
+        "Import empty CSV",
+        "Import missing prompt/filename/invalid filename rows"
+      ],
+      "expected": "Duplicates and empty file are actionable issues; no demo fallback after user import.",
+      "actual": "Code blocks missing/invalid required values but does not detect duplicates; parsed empty import falls back to demoAssets.",
+      "evidence": [
+        "parseCsvTextToAssetRequests marks blocked only for missing filename/prompt or invalid chars",
+        "importCsvFile uses parsedAssets.length > 0 ? parsedAssets : demoAssets"
+      ],
+      "likely_root_cause": "client_state_bug",
+      "recommended_fix": "Add duplicate detection, empty-file error state, and row-level issue reporting.",
+      "verification_after_fix": [
+        "Duplicate filename row is warning/blocker",
+        "Empty CSV remains empty/error",
+        "Blocked rows excluded from generation/export"
+      ]
+    },
+    {
+      "id": "BUG-009",
+      "severity": "high_priority",
+      "title": "Settings lacks real credential management and misrepresents health",
+      "area": "Settings / credentials",
+      "repro_steps": [
+        "Open Settings",
+        "Compare text to provider generation results"
+      ],
+      "expected": "Settings shows redacted key status, last probe, readiness, and actions.",
+      "actual": "Settings only says all providers connected.",
+      "evidence": [
+        "Settings text: all providers connected",
+        "No API key leak observed"
+      ],
+      "likely_root_cause": "unclear_ui",
+      "recommended_fix": "Build credential management backed by server-side readiness and safe key operations.",
+      "verification_after_fix": [
+        "No key exposed",
+        "Each provider has actionable status/test/add/update/delete where appropriate"
+      ]
+    },
+    {
+      "id": "BUG-010",
+      "severity": "medium_priority",
+      "title": "Start/pause/stop controls are UI-only",
+      "area": "Generate controls",
+      "repro_steps": [
+        "Open Generate",
+        "Click Start generation",
+        "Click Pause/Stop"
+      ],
+      "expected": "Controls affect real queued/running jobs.",
+      "actual": "Controls toggle local generationStarted state only.",
+      "evidence": [
+        "After Pause screen returned to Ready to generate",
+        "After Start returned to static 42%"
+      ],
+      "likely_root_cause": "incomplete_feature_wiring",
+      "recommended_fix": "Wire controls after real job state exists.",
+      "verification_after_fix": [
+        "Pause prevents new jobs",
+        "Stop cancels remaining jobs",
+        "Resume does not duplicate files"
+      ]
+    },
+    {
+      "id": "BUG-011",
+      "severity": "medium_priority",
+      "title": "Retry failed is limited to compare-card retry",
+      "area": "Retry",
+      "repro_steps": [
+        "Run comparison where Gemini fails",
+        "Click Retry"
+      ],
+      "expected": "Failed set retries without duplicating successes; durable retry all failed exists where designed.",
+      "actual": "Compare-card retry exists; durable batch retry is not wired.",
+      "evidence": [
+        "Failed card showed Retry",
+        "No batch retry runtime found"
+      ],
+      "likely_root_cause": "incomplete_feature_wiring",
+      "recommended_fix": "Add retry semantics after durable job model exists.",
+      "verification_after_fix": [
+        "Only failed jobs retry",
+        "Successful jobs are not duplicated"
+      ]
+    },
+    {
+      "id": "BUG-012",
+      "severity": "low_priority",
+      "title": "Browser-level file upload and keyboard shortcut verification incomplete",
+      "area": "Test coverage",
+      "repro_steps": [
+        "Attempt setInputFiles or keyboard press with current browser wrapper"
+      ],
+      "expected": "Audit tooling can upload files and press keyboard shortcuts.",
+      "actual": "Wrapper exposed locator clicks/text but not setInputFiles or keyboard press in this session.",
+      "evidence": [
+        "setInputFiles is not a function",
+        "Cannot read properties of undefined reading press"
+      ],
+      "likely_root_cause": "test_gap",
+      "recommended_fix": "Add Playwright E2E harness for upload and keyboard tests.",
+      "verification_after_fix": [
+        "E2E uploads CSV",
+        "E2E verifies Ctrl/Cmd+K and Escape"
+      ]
+    },
+    {
+      "id": "BUG-013",
+      "severity": "low_priority",
+      "title": "Command palette not fully keyboard-verified",
+      "area": "Command palette",
+      "repro_steps": [
+        "Click Ctrl K",
+        "Inspect command palette"
+      ],
+      "expected": "Ctrl/Cmd+K opens; Escape closes; actions preserve state.",
+      "actual": "Visible Ctrl K button opens palette; keyboard shortcut/Escape not verified.",
+      "evidence": [
+        "Palette text listed Import CSV, Choose generators, Compare providers, Start generation, etc."
+      ],
+      "likely_root_cause": "test_gap",
+      "recommended_fix": "Cover with E2E keyboard tests.",
+      "verification_after_fix": [
+        "Ctrl/Cmd+K opens",
+        "Escape closes",
+        "Actions do not lose critical state"
+      ]
+    }
+  ],
+  "commands_run": [
+    {
+      "command": "corepack pnpm lint",
+      "result": "passed"
+    },
+    {
+      "command": "corepack pnpm typecheck",
+      "result": "passed"
+    },
+    {
+      "command": "corepack pnpm test",
+      "result": "passed: 6 files, 35 tests"
+    },
+    {
+      "command": "corepack pnpm test:contract",
+      "result": "passed: 1 file, 3 tests"
+    },
+    {
+      "command": "corepack pnpm test:integration",
+      "result": "passed: 1 file, 2 tests"
+    },
+    {
+      "command": "corepack pnpm build",
+      "result": "passed"
+    },
+    {
+      "command": "GET http://127.0.0.1:5174/api/providers/status",
+      "result": "returned configured true for chatgpt, gemini, grok"
+    },
+    {
+      "command": "POST http://127.0.0.1:5174/api/compare/generate",
+      "result": "ChatGPT success; Gemini quota failure; Grok generic failure"
+    },
+    {
+      "command": "Test-Path repo/exports after Export click",
+      "result": "false, exports folder missing"
+    }
+  ],
+  "browser_smoke_results": [
+    {
+      "area": "Startup",
+      "result": "pass",
+      "evidence": "Import screen visible at http://127.0.0.1:5174/"
+    },
+    {
+      "area": "Generators",
+      "result": "fail_partial",
+      "evidence": "Gemini and ChatGPT selected/ready in UI because status endpoint reported key presence; actual Gemini generation failed quota."
+    },
+    {
+      "area": "Compare",
+      "result": "partial",
+      "evidence": "Two job cards; ChatGPT real data URL image; Gemini failed card with quota detail."
+    },
+    {
+      "area": "Winner",
+      "result": "partial",
+      "evidence": "Choose ChatGPT showed Use for full batch and changed Generate provider name locally."
+    },
+    {
+      "area": "Generate",
+      "result": "fail",
+      "evidence": "Static 42% progress and no output files."
+    },
+    {
+      "area": "Review",
+      "result": "fail",
+      "evidence": "Filename initials placeholders instead of real images."
+    },
+    {
+      "area": "Export",
+      "result": "fail",
+      "evidence": "Export click did not create repo/exports."
+    },
+    {
+      "area": "Settings",
+      "result": "fail",
+      "evidence": "All providers displayed connected despite Gemini/Grok generation failures."
+    },
+    {
+      "area": "Command palette",
+      "result": "partial",
+      "evidence": "Visible Ctrl K button opens palette; keyboard shortcut not verified by wrapper."
+    },
+    {
+      "area": "Accessibility smoke",
+      "result": "partial",
+      "evidence": "Buttons have text labels; keyboard traversal not fully verified."
+    }
+  ],
+  "recommended_next_action": "Enable Gemini paid quota/billing for image generation and enable xAI image-generation access for the configured key, then rerun Gemini/Grok live provider smoke tests.",
+  "fallback_action": "If readiness probing cannot be made safe immediately, force single-provider ChatGPT generation mode and mark Gemini/Grok as key_present_unverified or failed_probe until manually tested.",
+  "audit_artifacts": [
+    "repo/docs/audits/FULL_FUNCTIONAL_AUDIT_REPORT.md",
+    "repo/docs/audits/FIX_PRIORITIZATION.md",
+    "repo/docs/audits/REPRO_STEPS.md"
+  ]
+}

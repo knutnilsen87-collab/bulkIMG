@@ -1,0 +1,49 @@
+{
+  "bundle_id": "SB-bulkimg-0001",
+  "bundle_version": 21,
+  "project": "bulkIMG / AURORA Asset Studio",
+  "status": "verified",
+  "summary": "Provider comparison is now wired to a server-side live image generation bridge. ChatGPT/OpenAI returns a real PNG image from the exact CSV prompt; Gemini and Grok remain unavailable until their API keys are configured.",
+  "facts_found": [
+    "The previous Compare screen was not producing real provider images; it rendered local placeholder previews.",
+    "A Vite server-side API bridge now exposes /api/providers/status and /api/compare/generate without exposing API keys to the browser.",
+    "ChatGPT/OpenAI is configured and returned a real data:image/png;base64 PNG from /api/compare/generate.",
+    "Gemini is not configured in the current environment; GEMINI_API_KEY, GOOGLE_API_KEY, or GOOGLE_GENERATIVE_AI_API_KEY is missing.",
+    "Grok/xAI is not configured in the current environment; XAI_API_KEY or GROK_API_KEY is missing.",
+    "The browser Compare flow now shows Testing generators immediately, renders one job card per selected provider, and replaces the ChatGPT card with a real generated image when complete."
+  ],
+  "implementation_notes": [
+    "Added typed provider API contracts for provider status and generation results.",
+    "Added server-side provider generation routes for ChatGPT/OpenAI, Gemini, and Grok/xAI.",
+    "Updated Compare UI to call the live generation route instead of local simulated completion.",
+    "Updated provider cards to render real generated image URLs and keep failed provider cards visible with Retry.",
+    "Updated generator selection to read provider status from the local API bridge and remove mock model labels from the UI.",
+    "Preserved exact prompt passthrough; no style prefix, negative prompt, hidden prompt engineering, or provider-specific rewrite was introduced."
+  ],
+  "verification_results": [
+    "corepack pnpm lint: passed",
+    "corepack pnpm typecheck: passed",
+    "corepack pnpm test: passed, 5 files and 33 tests",
+    "corepack pnpm build: passed",
+    "GET /api/providers/status: ChatGPT configured, Gemini not configured, Grok not configured",
+    "POST /api/compare/generate with ChatGPT: success, returned data:image/png;base64 PNG, 1832866 characters, duration 11913ms",
+    "Browser smoke: after starting all selected providers, UI showed Testing generators, 0 / 3 complete, Estimating time, Cancel, and three provider cards immediately",
+    "Browser smoke: final state showed one real ChatGPT generated image, Gemini failed, Grok failed, and 3 / 3 complete",
+    "Browser smoke after final patch: generator selection shows no mock model labels; ChatGPT shows credentials valid while Gemini and Grok show credentials missing in details"
+  ],
+  "repo_health": {
+    "verdict": "preserved",
+    "notes": [
+      "Provider generation logic was added as a narrow Vite server plugin instead of duplicating provider abstractions in the React client.",
+      "API keys remain server-side.",
+      "Existing prompt passthrough contracts remain intact.",
+      "Gemini and Grok are honestly surfaced as unconfigured instead of showing fake images."
+    ]
+  },
+  "remaining_ambiguity": [
+    "Gemini and Grok require real API keys in the local environment before they can produce images.",
+    "Provider-specific production image model names may need adjustment after the corresponding keys are available.",
+    "The current Vite server bridge is suitable for local desktop/dev use; packaging into a real desktop runtime may require a dedicated backend process."
+  ],
+  "updated_at": "2026-05-23T16:30:00Z"
+}
